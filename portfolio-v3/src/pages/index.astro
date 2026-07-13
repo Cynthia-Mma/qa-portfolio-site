@@ -1,0 +1,26 @@
+---
+import Layout from '../components/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import KpiStrip from '../components/KpiStrip.astro';
+import Approach from '../components/Approach.astro';
+import Cases from '../components/Cases.astro';
+import Findings from '../components/Findings.astro';
+import Toolbelt from '../components/Toolbelt.astro';
+import Contact from '../components/Contact.astro';
+import { identity } from '../data/site.js';
+---
+<Layout
+  title={`${identity.name} — ${identity.title}`}
+  description={identity.tagline}
+>
+  <Nav />
+  <Hero />
+  <KpiStrip />
+  <Approach />
+  <Cases />
+  <Findings />
+  <Toolbelt />
+  <Contact />
+  <footer><div class="wrap">© {identity.name} · Portfolio v3.0 · Built with Astro</div></footer>
+</Layout>

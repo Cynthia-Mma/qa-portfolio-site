@@ -1,0 +1,60 @@
+---
+import { cases } from '../data/site.js';
+import Timeline from './Timeline.astro';
+const domains = ['All', ...new Set(cases.map((c) => c.domain))];
+---
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">03 / CASE STUDIES</div>
+      <h2>Selected work</h2>
+      <div class="sub">4 engagements · 4 years · fintech, healthtech, edtech, marketplaces</div>
+    </div>
+
+    <Timeline />
+
+    <div class="filters reveal">
+      {domains.map((d, i) => (
+        <button class={`filter-btn ${i === 0 ? 'active' : ''}`} data-filter={d.toLowerCase() === 'all' ? 'all' : d}>{d}</button>
+      ))}
+    </div>
+
+    {cases.map((c, i) => (
+      <div class={`case reveal delay-${Math.min(i, 4)}`} id={c.id} data-domain={c.domain}>
+        <div class="case-head">
+          <div>
+            <h3>{c.title}</h3>
+            <div class="case-role">{c.role}</div>
+          </div>
+          <div class="dates">{c.dates}</div>
+        </div>
+        <p class="case-oneline">{c.oneLiner}</p>
+        <div class="case-stack">
+          {c.stack.map((s) => <span class="chip">{s}</span>)}
+        </div>
+        <div class="case-impact">
+          {c.impact.map(([n, l]) => (
+            <div class="impact-tile">
+              <div class="n">{n}</div>
+              <div class="l">{l}</div>
+            </div>
+          ))}
+        </div>
+        <div class="case-body">
+          <div class="case-block">
+            <h4>Context</h4>
+            <p>{c.problem}</p>
+          </div>
+          <div class="case-block">
+            <h4>What I did</h4>
+            <ul>{c.approach.map((a) => <li>{a}</li>)}</ul>
+          </div>
+          <div class="case-block">
+            <h4>Outcome</h4>
+            <p class="outcome-text">{c.outcome}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

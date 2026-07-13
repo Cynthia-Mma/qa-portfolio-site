@@ -1,0 +1,30 @@
+---
+import { timeline } from '../data/site.js';
+const width = 920, height = 100;
+const padX = 100;
+const n = timeline.length;
+const step = (width - 2 * padX) / (n - 1);
+---
+<div class="timeline-wrap reveal">
+  <div class="wrap">
+    <svg viewBox={`0 0 ${width} ${height}`} width="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <line x1={padX} y1={height/2} x2={width - padX} y2={height/2} stroke="var(--border-strong)" stroke-width="2" />
+      {timeline.map(([date, label], i) => {
+        const x = padX + i * step;
+        const isLast = i === n - 1;
+        const color = isLast ? '#22C55E' : '#38BDF8';
+        const r = isLast ? 8 : 6;
+        return (
+          <>
+            <circle cx={x} cy={height/2} r={r} fill={color} stroke="var(--bg)" stroke-width="3">
+              {isLast && <animate attributeName="r" values="8;10;8" dur="2.4s" repeatCount="indefinite" />}
+            </circle>
+            <text x={x} y={height/2 - 16} text-anchor="middle" fill="var(--ink-mute)" font-size="10" font-weight="600">{date}</text>
+            <text x={x} y={height/2 + 22} text-anchor="middle" fill="var(--ink)" font-size="10">{label}</text>
+          </>
+        );
+      })}
+    </svg>
+    <div class="timeline-caption">6 engagements from junior QA at NexaSoft (2021) to senior contract at Kare (2026)</div>
+  </div>
+</div>

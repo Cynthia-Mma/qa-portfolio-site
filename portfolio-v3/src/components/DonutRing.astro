@@ -1,0 +1,32 @@
+---
+import { severity } from '../data/site.js';
+const { critical, major, minor } = severity;
+const total = critical + major + minor;
+const size = 220;
+const r = size * 0.36;
+const stroke = size * 0.14;
+const cx = size / 2, cy = size / 2;
+const circ = 2 * Math.PI * r;
+const seg = (v) => (v / total) * circ;
+const cSeg = seg(critical), mSeg = seg(major), miSeg = seg(minor);
+---
+<svg class="donut-svg" viewBox={`0 0 ${size} ${size}`} width={size} height={size} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bug severity distribution">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2" /></filter>
+  </defs>
+  <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--panel-2)" stroke-width={stroke} />
+  <circle class="slice" cx={cx} cy={cy} r={r} fill="none" stroke="#EF4444" stroke-width={stroke}
+    stroke-dasharray={`${cSeg.toFixed(2)} ${circ.toFixed(2)}`} stroke-dashoffset="0"
+    data-len={cSeg.toFixed(2)}
+    transform={`rotate(-90 ${cx} ${cy})`} stroke-linecap="butt" />
+  <circle class="slice" cx={cx} cy={cy} r={r} fill="none" stroke="#F59E0B" stroke-width={stroke}
+    stroke-dasharray={`${mSeg.toFixed(2)} ${circ.toFixed(2)}`} stroke-dashoffset={`${(-cSeg).toFixed(2)}`}
+    data-len={mSeg.toFixed(2)}
+    transform={`rotate(-90 ${cx} ${cy})`} stroke-linecap="butt" />
+  <circle class="slice" cx={cx} cy={cy} r={r} fill="none" stroke="#FBBF24" stroke-width={stroke}
+    stroke-dasharray={`${miSeg.toFixed(2)} ${circ.toFixed(2)}`} stroke-dashoffset={`${(-(cSeg + mSeg)).toFixed(2)}`}
+    data-len={miSeg.toFixed(2)}
+    transform={`rotate(-90 ${cx} ${cy})`} stroke-linecap="butt" />
+  <text x={cx} y={cy - 4} text-anchor="middle" fill="#F8FAFC" font-size={size * 0.22} font-weight="700">{total}</text>
+  <text x={cx} y={cy + size * 0.13} text-anchor="middle" fill="#94A3B8" font-size={size * 0.075}>bugs</text>
+</svg>

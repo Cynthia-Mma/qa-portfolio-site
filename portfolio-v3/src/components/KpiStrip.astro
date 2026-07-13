@@ -1,0 +1,15 @@
+---
+import { kpis } from '../data/site.js';
+---
+<div class="kpi-strip">
+  <div class="wrap">
+    <div class="kpi-grid">
+      {kpis.map(([num, label], i) => (
+        <div class={`kpi reveal delay-${Math.min(i, 4)}`}>
+          <div class="num">{num}</div>
+          <div class="label">{label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

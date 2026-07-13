@@ -1,0 +1,29 @@
+---
+import { findings } from '../data/site.js';
+---
+<section id="findings" style="background: var(--bg-elev);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">04 / BUG WALL</div>
+      <h2>Findings I'm proud of</h2>
+      <div class="sub">9 real bugs from the last 12 months</div>
+    </div>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-severity="all">All</button>
+      <button class="filter-btn" data-severity="Critical">Critical</button>
+      <button class="filter-btn" data-severity="Major">Major</button>
+    </div>
+    <div class="findings-grid">
+      {findings.map((f, i) => (
+        <div
+          class={`finding ${f.severity === 'Major' ? 'major' : ''} reveal delay-${Math.min(i % 3, 3)}`}
+          data-severity-tag={f.severity}
+        >
+          <div class="tag">{f.project} · {f.severity}</div>
+          <h4>{f.title}</h4>
+          <p>{f.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

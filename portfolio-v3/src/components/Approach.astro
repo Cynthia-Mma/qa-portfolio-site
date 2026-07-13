@@ -1,0 +1,21 @@
+---
+import { principles } from '../data/site.js';
+---
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">02 / APPROACH</div>
+      <h2>How I test</h2>
+      <div class="sub">Four principles behind every engagement</div>
+    </div>
+    <div class="principles">
+      {principles.map((p, i) => (
+        <div class={`principle reveal delay-${Math.min(i, 4)}`}>
+          <div class="n">0{i + 1}.</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

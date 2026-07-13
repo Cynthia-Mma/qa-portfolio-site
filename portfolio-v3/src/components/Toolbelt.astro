@@ -1,0 +1,24 @@
+---
+import { toolbelt } from '../data/site.js';
+---
+<section id="toolbelt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">05 / EXPERTISE</div>
+      <h2>Toolbelt</h2>
+      <div class="sub">What I reach for by default</div>
+    </div>
+    <div class="expertise-grid">
+      {Object.entries(toolbelt).map(([_, block], i) => (
+        <div class={`expertise-block reveal delay-${Math.min(i, 4)}`}>
+          <h3>{block.label}</h3>
+          <div class="list">
+            {block.chips.map(([label, cls]) => (
+              <span class={`chip ${cls || ''}`}>{label}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
