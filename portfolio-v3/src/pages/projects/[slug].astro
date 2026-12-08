@@ -1,0 +1,147 @@
+---
+import Layout from '../../components/Layout.astro';
+import { projects } from '../../data/projects.js';
+import { findings } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const idx = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(idx + 1) % projects.length];
+
+const sections = [
+  ['overview', 'Overview & product context', !!p.context],
+  ['role', 'My role & responsibilities', !!p.responsibilities],
+  ['objectives', 'Testing objectives', !!p.objectives],
+  ['scope', 'Scope & features tested', !!p.scope],
+  ['method', 'Methodology', !!p.methodology],
+  ['scenarios', 'Test scenarios & edge cases', !!p.scenarios],
+  ['tools', 'Tools used', !!p.stack],
+  ['defects', 'Significant defects', !!p.defectsFromFindings],
+  ['investigation', 'Technical investigation', !!p.investigation],
+  ['evidence', 'Test evidence & documentation', !!p.evidence],
+  ['outcomes', 'Outcomes & impact', !!p.outcomes],
+].filter(([, , show]) => show);
+const sevTotal = p.severity ? Object.values(p.severity).reduce((a, b) => a + b, 0) : 0;
+---
+<Layout title={p.title} description={p.summary} type="article">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/#projects">Case studies</a></li><li aria-current="page">{p.short}</li></ol>
+      </nav>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.summary}</p>
+      <dl class="facts">
+        <div><dt>Organisation</dt><dd>{p.org}</dd></div>
+        <div><dt>Role</dt><dd>{p.role}</dd></div>
+        <div><dt>Dates</dt><dd>{p.dates}</dd></div>
+        <div><dt>Domain</dt><dd>{p.domain}</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap cs-layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    </nav>
+    <article>
+      <dl class="metric-row" aria-label="Key figures">
+        {p.metrics.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}
+      </dl>
+      {p.confidentiality && <p class="note" style="margin-top:20px"><strong>Note:</strong> {p.confidentiality}</p>}
+
+      <section class="cs-section" aria-labelledby="overview" style="padding:0;margin-top:36px">
+        <h2 id="overview">Overview & product context</h2>
+        <p>{p.context}</p>
+      </section>
+      {p.responsibilities && (
+        <section class="cs-section" aria-labelledby="role" style="padding:0">
+          <h2 id="role">My role & responsibilities</h2>
+          <ul>{p.responsibilities.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.objectives && (
+        <section class="cs-section" aria-labelledby="objectives" style="padding:0">
+          <h2 id="objectives">Testing objectives</h2>
+          <ul>{p.objectives.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.scope && (
+        <section class="cs-section" aria-labelledby="scope" style="padding:0">
+          <h2 id="scope">Scope & features tested</h2>
+          <ul class="chips">{p.scope.map((x) => <li class="chip">{x}</li>)}</ul>
+        </section>
+      )}
+      {p.methodology && (
+        <section class="cs-section" aria-labelledby="method" style="padding:0">
+          <h2 id="method">Methodology</h2>
+          <ul>{p.methodology.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.scenarios && (
+        <section class="cs-section" aria-labelledby="scenarios" style="padding:0">
+          <h2 id="scenarios">Test scenarios & edge cases</h2>
+          <ul>{p.scenarios.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      <section class="cs-section" aria-labelledby="tools" style="padding:0">
+        <h2 id="tools">Tools used</h2>
+        <ul class="chips">{p.stack.map((x) => <li class="chip">{x}</li>)}</ul>
+      </section>
+      {p.defectsFromFindings && (
+        <section class="cs-section" aria-labelledby="defects" style="padding:0">
+          <h2 id="defects">Significant defects</h2>
+          {p.severity && (
+            <figure style="margin:0 0 24px">
+              <figcaption class="muted" style="font-size:14px">Confirmed defects by severity (total {sevTotal})</figcaption>
+              <div class="bars">
+                {Object.entries(p.severity).map(([k, v]) => (
+                  <div class="bar">
+                    <span>{k}</span>
+                    <span class="track" aria-hidden="true"><span class={`fill ${k}`} style={`display:block;width:${((v / sevTotal) * 100).toFixed(1)}%`}></span></span>
+                    <span>{v}</span>
+                  </div>
+                ))}
+              </div>
+            </figure>
+          )}
+          <ul class="grid-2" style="list-style:none;padding:0">
+            {findings.filter((f) => f.project === 'Kare').map((f) => (
+              <li class={`card finding ${f.severity}`}>
+                <p class="tag"><span class={`sev sev-${f.severity}`}>{f.severity}</span><span>{f.category}</span></p>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {p.investigation && (
+        <section class="cs-section" aria-labelledby="investigation" style="padding:0">
+          <h2 id="investigation">Technical investigation</h2>
+          <ul>{p.investigation.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.evidence && (
+        <section class="cs-section" aria-labelledby="evidence" style="padding:0">
+          <h2 id="evidence">Test evidence & documentation</h2>
+          <ul>
+            {p.evidence.map((e) => (
+              <li>{e.href ? <a href={e.href}>{e.label}</a> : <strong>{e.label}</strong>}: {e.note}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section class="cs-section" aria-labelledby="outcomes" style="padding:0">
+        <h2 id="outcomes">Outcomes & impact</h2>
+        <ul>{p.outcomes.map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <p class="btn-row">
+        <a class="btn btn-secondary" href="/#projects">All case studies</a>
+        <a class="btn btn-primary" href={`/projects/${next.slug}`}>Next: {next.short}</a>
+      </p>
+    </article>
+  </div>
+</Layout>

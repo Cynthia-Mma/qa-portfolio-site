@@ -1,36 +1,35 @@
 ---
-import { identity, severity } from '../data/site.js';
-import DonutRing from './DonutRing.astro';
+import { identity, glance } from '../data/site.js';
 ---
-<div class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="reveal">
-        <div class="rail">Senior QA Engineer · Fintech · Payments</div>
-        <h1>{identity.name}</h1>
-        <div class="subtitle">{identity.title}</div>
-        <div class="tagline">{identity.tagline}</div>
-        <div class="contact">
-          <span>{identity.location}</span>
-          <span class="sep">·</span>
-          <a href={`mailto:${identity.email}`}>{identity.email}</a>
-          <span class="sep">·</span>
-          <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
-          <span class="sep">·</span>
-          <a href={identity.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span class="sep">·</span>
-          <a href={identity.github} target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+<section class="hero" aria-labelledby="hero-title" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{identity.rail}</p>
+      <h1 id="hero-title">{identity.name}</h1>
+      <p class="title">{identity.title}</p>
+      <p class="value">{identity.valueProp}</p>
+      <h2 class="visually-hidden">Core specializations</h2>
+      <ul class="chips specs">
+        {identity.specializations.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">View case studies</a>
+        <a class="btn btn-secondary" href={identity.cv} download>Download CV<span class="visually-hidden"> (PDF, 80 KB)</span></a>
       </div>
-      <div class="hero-viz reveal delay-2">
-        <DonutRing />
-        <div class="legend">
-          <span class="critical">{severity.critical} Critical</span>
-          <span class="major">{severity.major} Major</span>
-          <span class="minor">{severity.minor} Minor</span>
-        </div>
-        <div class="cap">Latest engagement: {severity.critical + severity.major + severity.minor} bugs across 782 test cases</div>
-      </div>
+      <ul class="links" aria-label="Profiles and contact">
+        <li><a href={identity.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a href={identity.github} rel="me noopener">GitHub</a></li>
+        <li><a href={`mailto:${identity.email}`}>{identity.email}</a></li>
+        <li class="muted">{identity.location}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="eyebrow" style="font-size:13px">At a glance</h2>
+      <ul class="glance">
+        {glance.map(([n, l]) => (
+          <li><span class="n">{n}</span><span class="l">{l}</span></li>
+        ))}
+      </ul>
     </div>
   </div>
-</div>
+</section>

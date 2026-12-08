@@ -1,0 +1,29 @@
+---
+import SectionHead from './SectionHead.astro';
+import { evidence, kindLabel } from '../data/evidence.js';
+---
+<section id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <SectionHead eyebrow="05 · Test documentation & evidence" title="QA deliverables you can open" id="evidence-title">
+      Client deliverables are confidential, so these are either executable against this website (real results) or sanitized samples in my working format. Each is labelled.
+    </SectionHead>
+    <ul class="grid-3" style="list-style:none;margin:0;padding:0">
+      {evidence.map((e) => {
+        const href = e.page || `/evidence/${e.slug}`;
+        return (
+          <li class="card evidence-card reveal">
+            <div class="head">
+              <span class={`badge ${e.kind}`}>{kindLabel[e.kind]}</span>
+            </div>
+            <h3>{e.title}</h3>
+            <p>{e.summary}</p>
+            <p class="actions">
+              <a href={href}>Preview<span class="visually-hidden">: {e.title}</span></a>
+              {e.download && <a href={e.download.href} download>Download {e.download.label}<span class="visually-hidden"> for {e.title}</span></a>}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

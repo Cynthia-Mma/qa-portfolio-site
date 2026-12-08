@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import { projects, projectDomains } from '../data/projects.js';
+---
+<section id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <SectionHead eyebrow="03 · Featured QA projects" title="Case studies" id="projects-title">
+      Each one covers context, scope, methodology, the defects that mattered and what changed. Client artefacts stay private; where I can show the pattern publicly, I link to a working example.
+    </SectionHead>
+    <div class="filters" role="group" aria-label="Filter case studies by domain" data-filter-group="projects">
+      {projectDomains.map((d, i) => (
+        <button class="filter-btn" type="button" data-value={d} aria-pressed={i === 0 ? 'true' : 'false'}>{d}</button>
+      ))}
+    </div>
+    <p class="visually-hidden" role="status" data-filter-status="projects"></p>
+    <ul class="grid-2" style="list-style:none;margin:0;padding:0">
+      {projects.map((p) => (
+        <li class="card project-card reveal" data-filter-item="projects" data-tags={p.domain}>
+          <p class="meta"><span>{p.domain}</span><span>{p.dates}</span><span>{p.role}</span></p>
+          <h3><a href={`/projects/${p.slug}`}>{p.short}</a></h3>
+          <p style="margin:0">{p.summary}</p>
+          <dl class="metrics">
+            {p.metrics.slice(0, 3).map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}
+          </dl>
+          <ul class="chips" aria-label="Tools">{p.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}</ul>
+          <span class="more" aria-hidden="true">Read case study →</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

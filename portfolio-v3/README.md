@@ -1,73 +1,56 @@
-# Cynthia Agwaraonye — QA Portfolio v3
+# Cynthia Agwaraonye: QA Engineering Portfolio (v4)
 
-Astro-based portfolio site. Ships pure HTML by default, adds JS only where it earns its keep.
+Live: https://qa-portfolio-site-six.vercel.app
 
-## What's new in v3
-
-- Dark theme by default with a working **light/dark toggle** (persisted to localStorage)
-- **Sticky nav** with smooth-scroll section links
-- **Animated hero name** with a moving gradient
-- **Scroll-triggered fade-in** across every card (respects `prefers-reduced-motion`)
-- **Filterable case studies** (All / Healthtech / Edtech / Marketplace)
-- **Filterable bug wall** (All / Critical / Major)
-- **Hover-lift** on KPIs, principles, cases, findings, expertise blocks
-- **Animated donut ring** draws itself on page load
-- **Pulsing live dot** on the nav brand mark
-- Component-based codebase so future edits are easy
+Astro static site. Content lives in data files; every page is tested in CI with Cypress and Newman.
 
 ## Structure
 
 ```
-src/
-├── components/
-│   ├── Layout.astro       ← wraps everything, includes theme + reveal JS
-│   ├── Nav.astro
-│   ├── Hero.astro
-│   ├── DonutRing.astro
-│   ├── KpiStrip.astro
-│   ├── Approach.astro
-│   ├── Timeline.astro
-│   ├── Cases.astro
-│   ├── Findings.astro
-│   ├── Toolbelt.astro
-│   └── Contact.astro
-├── data/
-│   └── site.js            ← single source of truth for all content
-├── pages/
-│   └── index.astro
-└── styles/
-    └── global.css
+portfolio-v3/
+├── src/
+│   ├── data/
+│   │   ├── site.js        ← identity, about, skills, experience, certifications, AI, defects
+│   │   ├── projects.js    ← case studies (one object per /projects/<slug> page)
+│   │   └── evidence.js    ← evidence cards and their provenance labels
+│   ├── components/        ← Layout, Nav, Hero, About, Skills, Projects, Findings,
+│   │                        Evidence, Accessibility, AIQuality, Experience, Contact, DocLayout…
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── projects/[slug].astro
+│   │   ├── evidence/*.md            ← test plan, cases, BDD, bug report, SQL, rubric…
+│   │   ├── accessibility-audit.md
+│   │   ├── release-qa-report.md
+│   │   └── 404.astro
+│   └── styles/global.css
+├── public/
+│   ├── cv/Cynthia-Agwaraonye-QA-Engineer-CV.pdf
+│   └── evidence/files/              ← downloadable .csv, .feature, .json, .jmx, .sql
+├── cypress/                          ← e2e, links, responsive, interactions, accessibility
+├── docs/AUDIT.md                     ← audit of v3 and what changed
+└── vercel.json                       ← security headers, clean URLs
 ```
 
 ## Editing content
 
-Everything lives in `src/data/site.js`. Change a case study, add a new finding, tweak the KPIs — all in one file, no HTML editing needed.
+- Text, skills, roles: `src/data/site.js`
+- Case studies: `src/data/projects.js`. Optional sections (scenarios, investigation…) only render when present. Leave them out rather than inventing content.
+- Updating the CV: replace `public/cv/Cynthia-Agwaraonye-QA-Engineer-CV.pdf` (keep the filename).
 
-## Local dev
+**Rule:** only publish facts that are in the CV or otherwise confirmed. No client data, credentials or unreleased vulnerability detail.
 
-```bash
-npm install
-npm run dev      # opens localhost:4321
-```
-
-## Build
+## Run and test
 
 ```bash
-npm run build    # outputs static site to ./dist
-npm run preview  # preview the built site
-```
-
-## Deploy to Vercel
-
-Vercel auto-detects Astro. Push this folder to a Git repo, import it on Vercel, click Deploy. No config needed.
-
-Or via CLI:
-
-```bash
-npm install -g vercel
-vercel --prod
+npm ci
+npm run dev                       # http://localhost:4321
+npm run build && npx astro preview --port 4321 &
+npm run test:api                  # Newman: pages, downloads, SEO files
+npm run test:e2e                  # Cypress: all specs
+npm run test:a11y                 # Cypress: accessibility only
+npm run test:api:prod             # Newman against production, incl. security headers
 ```
 
 ## License
 
-Content © Cynthia Agwaraonye. Code MIT.
+Content © Cynthia Agwaraonye. Code MIT (see `../LICENSE`).

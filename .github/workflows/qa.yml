@@ -1,0 +1,47 @@
+name: QA
+
+# Builds the portfolio, serves the production build, then gates on:
+#   1. Newman: page, download and SEO-file checks (Postman collection)
+#   2. Cypress: smoke, links, interactions, responsive and axe accessibility
+# Reports are uploaded as build artefacts on every run.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-v3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portfolio-v3/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Serve production build
+        run: |
+          npx astro preview --port 4321 > preview.log 2>&1 &
+          npx wait-on http://localhost:4321 --timeout 60000
+      - name: Newman (API-style release checks)
+        run: npm run test:api -- --reporters cli,junit --reporter-junit-export reports/newman.xml
+      - name: Cypress (E2E, responsive, accessibility)
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: portfolio-v3
+          install: false
+          config: baseUrl=http://localhost:4321
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports
+          path: |
+            portfolio-v3/reports
+            portfolio-v3/cypress/screenshots
+          if-no-files-found: ignore

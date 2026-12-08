@@ -1,0 +1,41 @@
+---
+import SectionHead from './SectionHead.astro';
+import { experience, certifications, education } from '../data/site.js';
+---
+<section id="experience" class="alt" aria-labelledby="exp-title">
+  <div class="wrap">
+    <SectionHead eyebrow="08 · Experience & certifications" title="From fintech intern to senior contract QA" id="exp-title" />
+    <div class="exp-grid">
+      <ol class="timeline" aria-label="Professional experience, most recent first">
+        {experience.map((e) => (
+          <li class="reveal">
+            <h3>{e.role}</h3>
+            <p class="org">{e.org} · {e.context}</p>
+            <p class="dates">{e.dates}</p>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            {e.project && <p style="margin:8px 0 0;font-size:14px"><a href={`/projects/${e.project}`}>Case study<span class="visually-hidden">: {e.org}</span></a></p>}
+          </li>
+        ))}
+      </ol>
+      <div>
+        <div class="card reveal" style="margin-bottom:20px">
+          <h3>Certifications & professional development</h3>
+          <ul class="plain-list">
+            {certifications.map((c) => <li><strong>{c.name}</strong>, {c.issuer}</li>)}
+          </ul>
+        </div>
+        <div class="card reveal" style="margin-bottom:20px">
+          <h3>Education</h3>
+          <ul class="plain-list">
+            {education.map((e) => <li><strong>{e.degree}</strong><br />{e.school}</li>)}
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Full history</h3>
+          <p style="font-size:15px">Responsibilities, tools and dates for every role are in my CV.</p>
+          <a class="btn btn-primary" href="/cv/Cynthia-Agwaraonye-QA-Engineer-CV.pdf" download>Download CV<span class="visually-hidden"> (PDF, 80 KB)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

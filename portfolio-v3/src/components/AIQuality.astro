@@ -1,0 +1,29 @@
+---
+import SectionHead from './SectionHead.astro';
+import { aiCapabilities, aiExperience } from '../data/site.js';
+---
+<section id="ai-quality" aria-labelledby="ai-title">
+  <div class="wrap">
+    <SectionHead eyebrow="07 · AI quality engineering" title="Evaluating models with the same rigour as software" id="ai-title">
+      AI output is another system under test: it needs explicit criteria, consistent scoring, classified failures and evidence. My QA background is the method; rubric-based grading at HNG and evaluation work at Mercor and Outlier is the practice.
+    </SectionHead>
+    <div class="grid-4" style="margin-bottom:32px">
+      {aiCapabilities.map(([t, d]) => (
+        <div class="card reveal"><h3 style="font-size:16px">{t}</h3><p style="font-size:14px;margin:0">{d}</p></div>
+      ))}
+    </div>
+    <div class="grid-2">
+      {aiExperience.map((x) => (
+        <article class="card reveal">
+          <h3>{x.role}, {x.org}</h3>
+          <p class="muted" style="margin:0 0 8px;font-size:14px">{x.context}</p>
+          <ul style="margin:0;padding-left:18px;color:var(--ink-dim);font-size:15px">{x.points.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="btn-row" style="margin-top:24px">
+      <a class="btn btn-secondary" href="/projects/tutor-portal-ai-capstone">Case study: prompt & context engineering capstone</a>
+      <a class="btn btn-secondary" href="/evidence/ai-rubric">Evaluation rubric template</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import SectionHead from './SectionHead.astro';
+const areas = [
+  ['WCAG 2.2 AA', 'Testing against success criteria, not checklists: including 2.2 additions such as Focus Not Obscured (2.4.11) and Target Size (2.5.8).'],
+  ['Keyboard navigation', 'Every interactive element reachable, operable and in a logical order; no traps; visible focus; skip links.'],
+  ['Screen reader testing', 'Names, roles, states and announcements: does the reading order and live-region output make sense without the visuals?'],
+  ['Semantic HTML & ARIA', 'Landmarks, heading hierarchy, lists and buttons first; ARIA only where native semantics cannot express state.'],
+  ['Colour contrast', '4.5:1 for text, 3:1 for large text and UI components, checked in every theme the product ships.'],
+  ['Forms & error messages', 'Programmatic labels, required-field indication, errors tied to fields and announced, not colour-only.'],
+  ['Focus management', 'Focus moved deliberately on dialogs, menus and route changes, and returned where the user came from.'],
+  ['Responsive & inclusive design', 'Reflow at 320 CSS px, 200% zoom, reduced motion, and touch targets that fit real fingers.'],
+];
+---
+<section id="accessibility" class="alt" aria-labelledby="a11y-title">
+  <div class="wrap">
+    <SectionHead eyebrow="06 · Accessibility testing" title="Accessibility is a quality attribute, not a final-week audit" id="a11y-title">
+      What I check, and a worked audit you can re-run yourself.
+    </SectionHead>
+    <div class="grid-4" style="margin-bottom:32px">
+      {areas.map(([t, d]) => (
+        <div class="card reveal"><h3 style="font-size:16px">{t}</h3><p style="font-size:14px;margin:0">{d}</p></div>
+      ))}
+    </div>
+    <article class="card reveal" aria-labelledby="a11y-case" style="padding:32px">
+      <p class="eyebrow">Demonstration audit</p>
+      <h3 id="a11y-case" style="font-size:22px">Audit of this portfolio's previous version (v3) and retest after the redesign</h3>
+      <p>
+        Rather than describe an audit, I audited a real site I can publish: the previous version of this portfolio.
+        Automated checks ran with axe-core against WCAG 2.0/2.1/2.2 A and AA in both themes at desktop and mobile widths, followed by
+        scripted keyboard checks and a code review. All issues were fixed in this version and retested. Screen-reader passes are
+        listed separately as manual steps, so automated results are not presented as manual testing.
+      </p>
+      <dl class="metric-row" style="margin:20px 0">
+        <div><dt>issues logged in v3</dt><dd>14</dd></div>
+        <div><dt>contrast failures (light theme)</dt><dd>78</dd></div>
+        <div><dt>axe violations after retest</dt><dd>0</dd></div>
+      </dl>
+      <p class="btn-row" style="margin:0">
+        <a class="btn btn-primary" href="/accessibility-audit">Read the full audit</a>
+        <a class="btn btn-secondary" href="/evidence/cypress">See the automated checks</a>
+      </p>
+    </article>
+  </div>
+</section>

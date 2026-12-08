@@ -1,26 +1,25 @@
 ---
 import Layout from '../components/Layout.astro';
-import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import KpiStrip from '../components/KpiStrip.astro';
-import Approach from '../components/Approach.astro';
-import Cases from '../components/Cases.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Projects from '../components/Projects.astro';
 import Findings from '../components/Findings.astro';
-import Toolbelt from '../components/Toolbelt.astro';
+import Evidence from '../components/Evidence.astro';
+import Accessibility from '../components/Accessibility.astro';
+import AIQuality from '../components/AIQuality.astro';
+import Experience from '../components/Experience.astro';
 import Contact from '../components/Contact.astro';
-import { identity } from '../data/site.js';
 ---
-<Layout
-  title={`${identity.name} — ${identity.title}`}
-  description={identity.tagline}
->
-  <Nav />
+<Layout>
   <Hero />
-  <KpiStrip />
-  <Approach />
-  <Cases />
+  <About />
+  <Skills />
+  <Projects />
   <Findings />
-  <Toolbelt />
+  <Evidence />
+  <Accessibility />
+  <AIQuality />
+  <Experience />
   <Contact />
-  <footer><div class="wrap">© {identity.name} · Portfolio v3.0 · Built with Astro</div></footer>
 </Layout>

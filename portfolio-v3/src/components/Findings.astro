@@ -1,29 +1,28 @@
 ---
+import SectionHead from './SectionHead.astro';
 import { findings } from '../data/site.js';
+const severities = ['All', ...new Set(findings.map((f) => f.severity))];
 ---
-<section id="findings" style="background: var(--bg-elev);">
+<section id="defects" class="alt" aria-labelledby="defects-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="num">04 / BUG WALL</div>
-      <h2>Findings I'm proud of</h2>
-      <div class="sub">9 real bugs from the last 12 months</div>
-    </div>
-    <div class="filters reveal">
-      <button class="filter-btn active" data-severity="all">All</button>
-      <button class="filter-btn" data-severity="Critical">Critical</button>
-      <button class="filter-btn" data-severity="Major">Major</button>
-    </div>
-    <div class="findings-grid">
-      {findings.map((f, i) => (
-        <div
-          class={`finding ${f.severity === 'Major' ? 'major' : ''} reveal delay-${Math.min(i % 3, 3)}`}
-          data-severity-tag={f.severity}
-        >
-          <div class="tag">{f.project} · {f.severity}</div>
-          <h4>{f.title}</h4>
-          <p>{f.body}</p>
-        </div>
+    <SectionHead eyebrow="04 · Selected defects" title="Bugs that would have reached production" id="defects-title">
+      From the Kare engagement (Jun–Jul 2026). Each shows the defect class, impact and how it was found.
+    </SectionHead>
+    <div class="filters" role="group" aria-label="Filter defects by severity" data-filter-group="defects">
+      {severities.map((s, i) => (
+        <button class="filter-btn" type="button" data-value={s} aria-pressed={i === 0 ? 'true' : 'false'}>{s}</button>
       ))}
     </div>
+    <p class="visually-hidden" role="status" data-filter-status="defects"></p>
+    <ul class="grid-3" style="list-style:none;margin:0 0 20px;padding:0">
+      {findings.map((f) => (
+        <li class={`card finding ${f.severity} reveal`} data-filter-item="defects" data-tags={f.severity}>
+          <p class="tag"><span class={`sev sev-${f.severity}`}>{f.severity}</span><span>{f.category}</span><span>{f.project}</span></p>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="note"><strong>Responsible disclosure:</strong> internal hostnames, private routes and payloads are deliberately omitted. A full defect write-up in my reporting format is in the <a href="/evidence/bug-report">sanitized bug report example</a>.</p>
   </div>
 </section>

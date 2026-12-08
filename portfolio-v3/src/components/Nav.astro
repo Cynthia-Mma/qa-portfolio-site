@@ -1,16 +1,24 @@
 ---
-import { identity } from '../data/site.js';
+import { identity, nav } from '../data/site.js';
 ---
-<nav class="nav">
+<header class="site-header">
   <div class="nav-inner">
-    <a href="#top" class="nav-brand"><span class="dot"></span>{identity.name}</a>
-    <div class="nav-links">
-      <a href="#approach">Approach</a>
-      <a href="#cases">Case Studies</a>
-      <a href="#findings">Bug Wall</a>
-      <a href="#toolbelt">Toolbelt</a>
-      <a href="#contact">Contact</a>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">☾ Dark</button>
-    </div>
+    <a href="/" class="nav-brand">{identity.name}<span class="visually-hidden">, home</span></a>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      Menu
+    </button>
+    <nav id="nav-menu" class="nav-menu" aria-label="Main">
+      <ul>
+        {nav.map(([label, href]) => (
+          <li><a class="nav-link" href={href}>{label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary" style="min-height:36px;padding:6px 14px;font-size:14px" href={identity.cv} download>Download CV<span class="visually-hidden"> (PDF, 80 KB)</span></a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="true">
+          <span aria-hidden="true">◐</span><span data-label>Dark mode</span>
+        </button>
+      </div>
+    </nav>
   </div>
-</nav>
+</header>

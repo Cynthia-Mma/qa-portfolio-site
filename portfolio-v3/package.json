@@ -1,16 +1,32 @@
 {
   "name": "cynthia-qa-portfolio",
   "type": "module",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:api": "newman run public/evidence/files/portfolio-smoke.postman_collection.json --env-var baseUrl=${BASE_URL:-http://localhost:4321}",
+    "test:api:prod": "newman run public/evidence/files/portfolio-smoke.postman_collection.json --env-var baseUrl=https://qa-portfolio-site-six.vercel.app --env-var checkHeaders=true",
+    "test:e2e": "cypress run",
+    "test:a11y": "cypress run --spec cypress/e2e/accessibility.cy.js",
+    "test": "npm run test:api && npm run test:e2e",
+    "sql:validate": "psql -X -v ON_ERROR_STOP=1 -f public/evidence/files/sql-validation.sql"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "astro": "^4.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "3.1",
+    "axe-core": "^4.14.1",
+    "cypress": "^13.17.0",
+    "cypress-axe": "^1.7.0",
+    "newman": "^6.2.3",
+    "wait-on": "^9.5.1"
   }
 }

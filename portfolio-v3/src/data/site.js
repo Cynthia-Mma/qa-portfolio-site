@@ -1,26 +1,52 @@
 // Single source of truth for portfolio content.
-// Edit this file to update anything on the page.
+// Every factual statement here is sourced from Cynthia's CV (public/cv/…pdf)
+// or the previous portfolio version. Do not add employers, dates, metrics or
+// credentials that are not confirmed in one of those sources.
 
 export const identity = {
   name: "Cynthia Agwaraonye",
-  title: "Senior Quality Assurance Engineer",
-  tagline: "API test automation. Security probing. Payments. Performance.",
+  title: "Senior QA Engineer",
+  rail: "QA Engineering · API & Automation · Security · Performance",
+  valueProp:
+    "I test the workflows where failures cost the most (payments, authentication, role-based access and data integrity) across web, mobile and API layers, and turn what I find into evidence engineering teams can act on.",
+  specializations: [
+    "API & integration testing",
+    "Cypress & Newman automation in CI",
+    "Security & access-control testing",
+    "Performance testing with JMeter",
+    "AI model evaluation",
+    "Accessibility testing (WCAG 2.2)",
+  ],
   location: "Lagos, Nigeria",
   email: "agwaraonyecynthia@gmail.com",
   phone: "+234 708 606 9129",
-  linkedin: "https://linkedin.com/in/cynthia-agwaraonye-45b649284",
+  linkedin: "https://www.linkedin.com/in/cynthia-agwaraonye-45b649284",
   github: "https://github.com/Cynthia-Mma",
+  repo: "https://github.com/Cynthia-Mma/qa-portfolio-site",
+  cv: "/cv/Cynthia-Agwaraonye-QA-Engineer-CV.pdf",
 };
 
-export const kpis = [
-  ["4+", "years shipping tested software"],
-  ["6", "products across fintech, healthtech, edtech, marketplaces"],
-  ["199", "documented bugs on latest engagement"],
-  ["65", "critical release blockers surfaced"],
-  ["40%", "regression cycle time reclaimed"],
+// Facts only. Each one is stated in the CV.
+export const glance = [
+  ["4+ years", "software QA across healthcare, fintech, edtech and marketplaces"],
+  ["782 / 199", "test cases executed / confirmed defects on a 4-week healthcare engagement"],
+  ["40%", "less manual regression effort at PharmaRun through Cypress and API automation"],
+  ["100", "concurrent interactive users per session validated on a WebRTC platform"],
 ];
 
-export const severity = { critical: 65, major: 94, minor: 40 };
+export const about = {
+  paragraphs: [
+    "I'm a QA Engineer with 4+ years of experience testing products where defects have real consequences: an on-demand pharmaceutical logistics platform, a healthcare marketplace connecting patients, pharmacies and providers, a live-class learning management system, a vehicle marketplace, e-commerce products and fintech applications.",
+    "I start by mapping how a product moves money, data and permissions between its users: roles, state transitions, integrations and the places those can disagree. Test strategy follows from that risk map. I build API and UI regression in Postman/Newman and Cypress and wire it into CI as a quality gate. I validate data in the database rather than trusting the UI, load-test with JMeter, and probe authentication and access control for the defects functional testing misses.",
+    "When something breaks I investigate it to root cause using browser DevTools, network traces, API payloads, browser storage and backend logs, then write it up so an engineer can decide on a fix from the title alone. Alongside product QA I evaluate AI model output against rubrics, mentor aspiring QA engineers at HNG, and design the assessments they are graded against.",
+  ],
+  strengths: [
+    ["Complex workflows", "Multi-role platforms: customer, pharmacy, logistics, provider, tutor and admin surfaces with permissions and state that interact."],
+    ["Risk-based strategy", "A three-tier API regression strategy aligned to execution frequency and business risk, with financial workflows in their own tier."],
+    ["Defect investigation", "Root cause from DevTools, network traces, payloads and logs. Reproducible reports, not symptoms."],
+    ["Engineering collaboration", "Embedded in release cycles with product, design and engineering; stakeholder-ready release-readiness reports."],
+  ],
+};
 
 export const principles = [
   {
@@ -33,7 +59,7 @@ export const principles = [
   },
   {
     title: "Automation earns its keep in CI, not on a laptop",
-    body: "A Cypress suite that only runs when I remember is worse than a checklist. Everything I automate is wired into GitHub Actions and gates the merge. Regression reports ship as build artefacts.",
+    body: "A Cypress suite that only runs when I remember is worse than a checklist. I build automation to run headlessly in the pipeline as a deployment quality gate, with HTML reports published per PR or deployment for release review.",
   },
   {
     title: "Bug titles should read as instructions",
@@ -41,208 +67,269 @@ export const principles = [
   },
 ];
 
-export const cases = [
+// Ten categories. Tools listed are only those confirmed by Cynthia.
+export const skills = [
   {
-    id: "kare",
-    title: "Kare — Healthcare Marketplace",
-    role: "Senior QA Engineer (Contract) · The Bug Detective Ltd",
-    dates: "Jun–Jul 2026",
-    domain: "Healthtech",
-    oneLiner:
-      "Four-week deep-validation engagement across patient, pharmacy, provider, and admin surfaces of a healthcare platform. Formally recommended against production launch.",
-    stack: ["Postman", "Newman", "Cypress", "SQL", "GitHub Actions"],
-    impact: [
-      ["782", "test cases"],
-      ["199", "bugs raised"],
-      ["65", "critical"],
-      ["4", "milestones covered"],
-    ],
-    problem:
-      "Client was on a tight go-live timeline. No automated regression existed, module coverage was uneven, and prior QA had focused on happy-path clicks. Founder needed a defensible release/no-release decision backed by evidence.",
-    approach: [
-      "Built Newman regression collections per milestone; 208 requests / 554 assertions in Milestone 3 alone, structured for CI adoption.",
-      "Ran a four-layer deep-validation pass across every write endpoint: field-by-field type/format/enum validation, cross-tenant abuse, state-machine violations, SSRF/XSS/SQLi payload injection.",
-      "Filed every field-level defect as its own bug row so triage could happen without opening each one. Wrote bug titles that read as instructions.",
-      "Delivered a stakeholder test report (Word + HTML dashboard with SVG charts) with a clear release recommendation.",
-    ],
-    outcome:
-      "199 bugs documented across 782 test cases (65 critical, 94 major, 40 minor). Uncovered platform blockers: JWT accepting alg=none + garbage bearers on PATCH endpoints; password_hash leaking on 5 endpoints including the patient-facing /care/search; frontend Pay & Book button skipping the Paystack redirect entirely. Client accepted the recommendation to hold the launch.",
+    id: "functional",
+    label: "Functional & Manual Testing",
+    summary: "Requirement-based test design and execution across complete user journeys.",
+    items: ["Test case design", "Regression", "Smoke & sanity", "Exploratory", "End-to-end workflows", "User acceptance testing", "Release validation"],
   },
   {
-    id: "pharmarun",
-    title: "PharmaRun — On-Demand Pharmacy Marketplace",
-    role: "Quality Assurance Engineer",
-    dates: "Mar 2024 – Present",
-    domain: "Healthtech",
-    oneLiner:
-      "End-to-end QA ownership across four user roles (customer, pharmacy, logistics, admin), portal + mobile app + APIs.",
-    stack: ["Cypress", "Postman", "JMeter", "Jira", "Agile"],
-    impact: [
-      ["40%", "regression time saved"],
-      ["4", "user roles"],
-      ["20+", "Cypress workflows"],
-      ["100%", "release-cycle coverage"],
-    ],
-    problem:
-      "Regression was hand-cranked before every release; cycle time was the bottleneck. Payments and pharmacy operations lacked consistent API coverage.",
-    approach: [
-      "Automated 20+ critical Cypress workflows across customer + pharmacy roles.",
-      "Built Postman collections covering auth, orders, payments, pharmacy management, and third-party integrations.",
-      "Ran JMeter load tests against portal + APIs + mobile app to validate response time, throughput, and stability under load.",
-      "Embedded in the release cycle with product, design, and engineering.",
-    ],
-    outcome:
-      "Manual regression effort down ~40%. Payment-flow bugs caught pre-release. Load-testing findings folded back into engineering priorities.",
+    id: "web-mobile",
+    label: "Web & Mobile Testing",
+    summary: "Multi-portal web apps and companion mobile apps, including real-time media.",
+    items: ["Multi-role web portals", "Mobile applications", "Media uploads", "WebRTC live meetings", "Cross-environment testing", "Chrome DevTools"],
   },
   {
-    id: "vigilearn",
-    title: "Vigilearn — LMS + WebRTC Live Meetings",
-    role: "Quality Assurance Engineer",
-    dates: "Jul 2023 – Jan 2024",
-    domain: "Edtech",
-    oneLiner:
-      "Validated an AWS → Azure cloud migration and delivered performance and stress testing for the live meeting platform.",
-    stack: ["Puppeteer", "JMeter", "WebRTC internals", "Postman"],
-    impact: [
-      ["100", "concurrent interactive users per session"],
-      ["YouTube Live", "used for larger passive audiences"],
-      ["AWS → Azure", "migration validated"],
-      ["7", "WebRTC quality metrics captured"],
-    ],
-    problem:
-      "The LMS was migrating cloud providers and the WebRTC layer (BigBlueButton) needed evaluation against LiveKit for the media path. Product needed evidence of scalability + media quality before committing to either.",
-    approach: [
-      "Wrote a Puppeteer automation script simulating host + attendee flows: login, room join, mic + webcam enablement, recording, in-session monitoring.",
-      "Captured WebRTC quality metrics under load: packet loss, jitter, RTT, media freeze, CPU, memory, participant join success rate.",
-      "Generated JSON + HTML reports feeding the LiveKit vs BigBlueButton evaluation.",
-      "Validated the LMS's AWS → Azure migration end-to-end across multiple school deployments.",
-    ],
-    outcome:
-      "Confirmed the platform holds 100 interactive participants per session; larger passive audiences delivered via YouTube Live. Migration signed off. Media-layer decision made with data.",
+    id: "api",
+    label: "API & Integration Testing",
+    summary: "Field-level contract validation, state transitions and third-party integrations.",
+    items: ["Postman", "Newman", "REST APIs", "Swagger / OpenAPI", "Payment gateway integration", "State-machine validation", "Input & data validation"],
   },
   {
-    id: "rides",
-    title: "Rides App — Vehicle Marketplace",
-    role: "Quality Assurance Engineer (Contract)",
-    dates: "Jan–Jul 2024",
-    domain: "Marketplace",
-    oneLiner:
-      "Manual and API testing for a car marketplace, including validation of an AI-assisted onboarding feature that prefilled vehicle specs from Instagram image imports.",
-    stack: ["Postman", "Cypress", "manual exploratory"],
-    impact: [
-      ["20+", "workflows automated"],
-      ["AI feature", "onboarding-from-Instagram validated pre-release"],
-    ],
-    problem:
-      "A novel AI-onboarding feature was scheduled to ship with limited structured test coverage; the marketplace had listing, media, and authentication paths that were regressing quietly.",
-    approach: [
-      "Automated 20+ critical user workflows: authentication, listings, onboarding, media uploads.",
-      "Designed edge-case scenarios for the AI-assisted onboarding feature.",
-      "Regression + exploratory testing to surface usability and data-validation issues.",
-    ],
-    outcome:
-      "AI feature launched with edge cases surfaced pre-release. Marketplace regression pipeline stabilised.",
+    id: "automation",
+    label: "Test Automation",
+    summary: "UI and API suites built to run in CI, not on a laptop.",
+    items: ["Cypress", "Newman", "Puppeteer", "Selenium", "Jest", "Nightwatch", "JavaScript"],
+  },
+  {
+    id: "performance",
+    label: "Performance Testing",
+    summary: "Response time, throughput and stability before production releases.",
+    items: ["JMeter", "Load & stress testing", "WebRTC quality metrics", "Concurrency validation"],
+  },
+  {
+    id: "database",
+    label: "Database Testing",
+    summary: "Verifying what was actually persisted, not what the UI shows.",
+    items: ["PostgreSQL", "SQL data validation", "Data integrity checks", "Post-migration data verification"],
+  },
+  {
+    id: "security",
+    label: "Security & Access Control",
+    summary: "Authentication, authorization and tenant isolation on every write path.",
+    items: ["JWT authentication testing", "Role-based access control", "IDOR / cross-tenant checks", "XSS, SQLi & SSRF payloads", "Sensitive data exposure"],
+  },
+  {
+    id: "accessibility",
+    label: "Accessibility Testing",
+    summary: "Practical WCAG 2.2 AA checks. See the demonstration audit below.",
+    items: ["WCAG 2.2 AA", "Keyboard & focus", "Semantic HTML & ARIA", "Colour contrast", "Accessible forms & errors"],
+  },
+  {
+    id: "ai",
+    label: "AI Quality Engineering",
+    summary: "Rubric-based evaluation of model output, prompts and agent behaviour.",
+    items: ["Model evaluation", "Rubric design & review", "Instruction-following", "Hallucination detection", "Prompt & context engineering", "Multimodal annotation"],
+  },
+  {
+    id: "tools",
+    label: "QA Tools & Collaboration",
+    summary: "Defect management and delivery in Agile teams.",
+    items: ["Jira", "Git & GitHub", "CI/CD pipelines", "Trello", "Agile / Scrum", "Technical documentation"],
   },
 ];
 
+// Sanitized defect write-ups. Defect class, impact and investigation are kept;
+// exploit-grade detail (internal hostnames, metadata IPs, exact private routes)
+// is deliberately removed. See docs/AUDIT.md (C-2).
 export const findings = [
   {
-    title: "Payment button bypasses Paystack redirect",
+    title: "Pay & Book button skipped the payment gateway entirely",
     project: "Kare",
     severity: "Critical",
-    body: "Frontend 'Pay & Book' CTA POSTed the booking payload straight to /care/payments/verify instead of /initialize + Paystack redirect. Every patient saw 'Payment not successful' with no payment attempt made. Reproduced end-to-end with a network inspector.",
+    category: "Payments",
+    body: "The booking CTA called the payment-verification endpoint directly instead of initializing a gateway transaction and redirecting. Every patient saw \"Payment not successful\" without a payment ever being attempted. Root-caused by comparing the UI's network calls with the API contract.",
   },
   {
-    title: "Admin approval pushes stored XSS live to public search",
+    title: "Appointment status endpoint accepted unsigned tokens",
     project: "Kare",
     severity: "Critical",
-    body: "Provider registration accepted <script>alert(1)</script> as a name. Admin approval had no pre-approval sanity check. Approved via PATCH /admin/providers/:id/status; the raw script tag then appeared in /care/search results served to every patient.",
+    category: "Authentication",
+    body: "A status-change endpoint accepted a JWT with the signature algorithm set to none and attacker-chosen role claims, and also accepted a malformed bearer value. Signature verification was not being enforced on that route.",
   },
   {
-    title: "SSRF via message attachment URL",
+    title: "Password hashes exposed in a public search response",
     project: "Kare",
     severity: "Critical",
-    body: "Consultation-message attachment_url accepted http://169.254.169.254/latest/meta-data/ (AWS metadata), http://localhost:6379 (Redis), and http://127.0.0.1:5432 (Postgres) with no scheme or host validation. Any server-side fetch would have exposed cloud credentials.",
+    category: "Data exposure",
+    body: "An unauthenticated, patient-facing search response serialized provider records including the password hash field. The same over-serialization appeared on multiple endpoints.",
   },
   {
-    title: "PATCH /appointments/:id/status accepts alg=none JWT",
+    title: "Stored XSS promoted to public search through admin approval",
     project: "Kare",
     severity: "Critical",
-    body: "The endpoint accepted a forged JWT with alg=none and attacker-set role claims and returned 200 with the status changed. Same endpoint also accepted a garbage bearer 'Bearer abc.def.ghi'. JWT signature was never being verified.",
+    category: "Injection",
+    body: "A script payload in a provider's name was accepted at registration, passed admin approval unchanged, and was then rendered in search results served to patients.",
   },
   {
-    title: "password_hash leaked on patient-facing /care/search",
+    title: "Server-side request forgery via attachment URL",
     project: "Kare",
     severity: "Critical",
-    body: "The public care-locator response included the bcrypt password_hash for every registered provider — reachable without any authentication. Anonymous callers could enumerate providers and harvest hashes at scale.",
+    category: "Injection",
+    body: "A message attachment URL field accepted internal and cloud-metadata addresses with no scheme or host allow-listing. Any server-side fetch of that URL could have exposed infrastructure credentials.",
   },
   {
-    title: "Provider can create slots on another provider's calendar",
+    title: "Provider could write to another provider's calendar",
     project: "Kare",
     severity: "Critical",
-    body: "POST /providers/:other_id/slots accepted the URL id without checking it matched the JWT provider id. Any approved provider could vandalise or pollute any other provider's calendar.",
+    category: "Access control",
+    body: "Slot creation trusted the provider ID in the URL path without checking it against the authenticated provider. Any approved provider could create or pollute slots on any other provider's calendar (IDOR).",
   },
   {
-    title: "Prescription-type medications silently coerced to OTC",
+    title: "Prescription medicines silently stored as over-the-counter",
     project: "Kare",
     severity: "Critical",
-    body: "Submitting a prescription-type medication crashed the API. Every other capitalisation of the value was silently coerced to 'otc', meaning prescription meds were stored as OTC with no prescription requirement at checkout.",
+    category: "Data integrity",
+    body: "The canonical prescription value crashed the API; every other capitalisation was silently coerced to OTC, so prescription-only medicines could be sold with no prescription requirement at checkout.",
   },
   {
-    title: "Stacked bookings with no dedup",
+    title: "Identical bookings accepted without de-duplication",
     project: "Kare",
     severity: "Critical",
-    body: "Six identical POSTs to /appointments (same patient, provider, date, time) all created distinct appointments. Combined with the missing payment gate, a trivial spam vector against provider queues.",
+    category: "Business logic",
+    body: "Repeated identical booking requests (same patient, provider, date and time) each created a distinct appointment. Combined with the payment-gate defect, a trivial spam vector against provider queues.",
   },
   {
-    title: "Silent slot drop on alias field names",
+    title: "HTTP 201 returned while silently creating nothing",
     project: "Kare",
     severity: "Major",
-    body: "POST /providers/:id/slots returned HTTP 201 with '0 slots added' when the payload used slot_date/slot_time keys instead of date/time. Any client trusting the 201 status believed the slot was created.",
+    category: "API contract",
+    body: "Slot creation returned 201 Created with \"0 slots added\" when the payload used alias field names. Any client trusting the status code believed the slot existed.",
   },
 ];
 
-export const timeline = [
-  ["Apr 2021", "NexaSoft (fintech, junior)"],
-  ["Aug 2022", "TechVerse (e-commerce)"],
-  ["Jul 2023", "Vigilearn (LMS + WebRTC)"],
-  ["Jan 2024", "Rides App (marketplace)"],
-  ["Mar 2024", "PharmaRun (healthtech)"],
-  ["Jun 2026", "Kare (contract, senior)"],
+export const experience = [
+  {
+    role: "Senior QA Engineer (Contract)",
+    org: "Kare – The Bug Detective Limited",
+    context: "Healthcare marketplace",
+    dates: "Jun 2026 – Jul 2026",
+    points: [
+      "Owned end-to-end QA across patient, pharmacy, provider and admin modules: functional, API, integration, security and regression.",
+      "Executed 782 test cases and identified 199 confirmed defects (65 Critical, 94 Major).",
+      "Built CI-ready Newman regression suites; deep API validation of authorization controls, state transitions and input/data validation.",
+      "Delivered a release-readiness report formally recommending against production release until critical blockers were resolved.",
+    ],
+    project: "kare-healthcare-marketplace",
+  },
+  {
+    role: "Quality Assurance Engineer",
+    org: "PharmaRun",
+    context: "Pharmaceutical logistics & healthcare platform",
+    dates: "Mar 2024 – Present",
+    points: [
+      "Own end-to-end QA across pharmacy, admin, customer and logistics portals and mobile applications.",
+      "Designed a three-tier, risk-based API regression strategy; integrated Postman/Newman into CI/CD as deployment quality gates.",
+      "Reduced manual regression effort by 40% through Cypress UI and API automation.",
+      "JMeter performance and load testing ahead of production releases.",
+    ],
+    project: "pharmarun",
+  },
+  {
+    role: "HNG Mentor, Curriculum & Assessment Development",
+    org: "HNG Tech",
+    context: "Technical mentorship & rubric-based assessment",
+    dates: "2022 – Present",
+    points: [
+      "Designed curriculum and assessment materials supporting 10,000+ students; mentored 500+ aspiring QA engineers.",
+      "Evaluated submissions in manual testing, API testing, test case design and defect reporting against detailed rubrics.",
+    ],
+  },
+  {
+    role: "Quality Assurance Engineer (Contract)",
+    org: "Rides App",
+    context: "Vehicle marketplace",
+    dates: "Jan 2024 – Jul 2024",
+    points: [
+      "Manual and API testing for listings, user interactions, onboarding and marketplace operations.",
+      "Automated 20+ critical user workflows; validated an AI-assisted onboarding feature.",
+    ],
+    project: "rides-app",
+  },
+  {
+    role: "Quality Assurance Engineer",
+    org: "Edutech-Vigilearn",
+    context: "Learning management solutions",
+    dates: "Jul 2023 – Jan 2024",
+    points: [
+      "Directed QA validation of the LMS migration from AWS to Azure.",
+      "Puppeteer automation and performance/stress testing of a WebRTC (BigBlueButton) live meeting platform.",
+    ],
+    project: "vigilearn",
+  },
+  {
+    role: "QA Engineer",
+    org: "TechVerse Innovations",
+    context: "E-commerce & software solutions",
+    dates: "Aug 2022 – Jul 2023",
+    points: [
+      "Authored and executed functional, regression and user acceptance test cases for web-based e-commerce products.",
+      "Implemented Cypress automation for critical web workflows and worked with developers to run automated checks in CI.",
+    ],
+  },
+  {
+    role: "Junior QA Engineer (Internship)",
+    org: "NexaSoft",
+    context: "Fintech software solutions",
+    dates: "Apr 2021 – Aug 2022",
+    points: [
+      "Manual functional and regression testing for fintech applications; requirement-based test cases aligned to business rules.",
+    ],
+  },
 ];
 
-export const toolbelt = {
-  api: {
-    label: "API & Automation",
-    chips: [
-      ["Postman", "hot"], ["Newman", "hot"], ["Cypress", "hot"],
-      ["Puppeteer", "hot"], ["JMeter", null], ["JavaScript", null],
-      ["TypeScript", null], ["Contract", null], ["Integration", null],
-      ["End-to-end", null],
+export const aiExperience = [
+  {
+    role: "Senior AI Data Annotator",
+    org: "Outlier",
+    context: "Multimodal data annotation & quality evaluation",
+    points: [
+      "Annotated 1,000+ videos across multimodal datasets at 97% annotation accuracy.",
+      "Labelled content strictly against project guidelines, taxonomy definitions and edge-case rules, with calibration consistency.",
     ],
   },
-  security: {
-    label: "Security Testing",
-    chips: [
-      ["JWT tampering", "danger"], ["alg=none forgery", "danger"],
-      ["Cross-tenant / IDOR", "danger"], ["SSRF", "danger"],
-      ["Stored XSS", "danger"], ["SQLi payload probing", "danger"],
-      ["Password hash leak audits", "danger"], ["PII leak audits", "danger"],
+  {
+    role: "AI Evaluation & Training Projects",
+    org: "Mercor",
+    context: "Prompt, training & rubric-based assessment",
+    points: [
+      "Prompt design, refinement and instruction-following evaluation across complex technical and analytical tasks.",
+      "Evaluated model responses against structured rubrics for quality, factual accuracy, relevance, completeness and internal consistency.",
+      "Identified hallucinations, unsupported assumptions and reasoning gaps, with actionable feedback to improve reliability.",
     ],
   },
-  perf: {
-    label: "Performance & Data",
-    chips: [
-      ["JMeter (load/stress/soak)", null], ["WebRTC metrics", null],
-      ["Rate-limit probing", null], ["SQL validation", null],
-    ],
-  },
-  ci: {
-    label: "CI/CD & Tooling",
-    chips: [
-      ["GitHub Actions", "hot"], ["Jenkins", "hot"], ["Newman in CI", "hot"],
-      ["HTML regression reports", null], ["Git", null],
-      ["Jira", null], ["Trello", null],
-    ],
-  },
-};
+];
+
+export const aiCapabilities = [
+  ["Model evaluation", "Scoring responses against structured criteria: quality, factual accuracy, relevance, completeness and internal consistency."],
+  ["Rubric writing & review", "Seven-dimension rubric for AI-generated QA artefacts; years of rubric-based grading at HNG where consistency across graders matters."],
+  ["Prompt evaluation", "Controlled multi-run comparisons of prompting strategies: role prompting, explicit constraints, output specifications and iterative refinement."],
+  ["Context & instruction-following", "Structured context documents that separate confirmed facts, assumptions, inferences and open questions, then checking whether output respects them."],
+  ["Agent & tool-use behaviour", "Whether an agent chose the right tool, used its result, stayed within instructions and stopped when it should. Mercor Academy: Introduction to Agents."],
+  ["Failure classification", "Tagging failures by type (hallucination, unsupported assumption, reasoning gap, priority inflation, missing evidence) so patterns are measurable."],
+  ["Evaluation consistency", "97% accuracy across 1,000+ annotated videos; calibration against guidelines and edge-case rules."],
+  ["AI feature testing", "Validated an AI-assisted onboarding feature at Rides that prefilled vehicle specs from imported images: output accuracy and edge cases."],
+];
+
+export const certifications = [
+  { name: "Introduction to Agents", issuer: "Mercor Academy" },
+  { name: "Mastering Model Mechanics", issuer: "Mercor Academy" },
+  { name: "QA Scholar", issuer: "Garden Academy" },
+];
+
+export const education = [
+  { degree: "B.Tech, Second Class Honours, Upper Division (2:1)", school: "The Federal University of Technology Owerri" },
+];
+
+export const nav = [
+  ["About", "/#about"],
+  ["Skills", "/#skills"],
+  ["Projects", "/#projects"],
+  ["Evidence", "/#evidence"],
+  ["Accessibility", "/#accessibility"],
+  ["AI Quality", "/#ai-quality"],
+  ["Experience", "/#experience"],
+  ["Contact", "/#contact"],
+];

@@ -1,18 +1,26 @@
 ---
 import { identity } from '../data/site.js';
 ---
-<section id="contact" style="padding-top: 0;">
+<section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact-panel reveal">
       <div>
-        <h2>Let's talk.</h2>
-        <p>Open to Senior QA Engineer roles in fintech and payments.</p>
+        <h2 id="contact-title">Let's talk</h2>
+        <p class="muted" style="font-size:17px">
+          Open to Senior QA Engineer, Test Engineer, API & automation QA, accessibility testing and AI evaluation roles.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`mailto:${identity.email}`}>Email me</a>
+          <a class="btn btn-secondary" href={identity.cv} download>Download CV<span class="visually-hidden"> (PDF, 80 KB)</span></a>
+        </div>
       </div>
-      <div class="links">
-        <a class="btn btn-primary" href={`mailto:${identity.email}`}>Email me</a>
-        <a class="btn btn-secondary" href={identity.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
-        <a class="btn btn-secondary" href={identity.github} target="_blank" rel="noopener">GitHub →</a>
-      </div>
+      <ul class="contact-list">
+        <li><span>Email</span> <a href={`mailto:${identity.email}`}>{identity.email}</a></li>
+        <li><span>Phone</span> <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a></li>
+        <li><span>LinkedIn</span> <a href={identity.linkedin} rel="me noopener">cynthia-agwaraonye</a></li>
+        <li><span>GitHub</span> <a href={identity.github} rel="me noopener">Cynthia-Mma</a></li>
+        <li><span>Location</span> {identity.location}</li>
+      </ul>
     </div>
   </div>
 </section>

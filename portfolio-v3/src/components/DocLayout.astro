@@ -1,0 +1,28 @@
+---
+// Layout for markdown documents under src/pages. Frontmatter:
+//   title, description, kind (exec|sample|template|demo), section, downloads[{href,label}]
+import Layout from './Layout.astro';
+import { kindLabel } from '../data/evidence.js';
+const { frontmatter } = Astro.props;
+const { title, description, kind, section = 'Evidence', downloads = [] } = frontmatter;
+const label = kind === 'demo' ? 'Demonstration audit · executed' : kindLabel[kind];
+const back = section === 'Accessibility' ? '/#accessibility' : section === 'Evidence' ? '/#evidence' : '/';
+---
+<Layout title={title} description={description} type="article">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href={back}>{section}</a></li><li aria-current="page">{title}</li></ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <div class="doc-meta">
+        {label && <span class={`badge ${kind === 'demo' ? 'exec' : kind}`}>{label}</span>}
+        {downloads.map((d) => <a href={d.href} download>Download {d.label}</a>)}
+      </div>
+    </div>
+  </div>
+  <div class="wrap narrow prose" style="padding-top:16px;padding-bottom:80px">
+    <slot />
+  </div>
+</Layout>

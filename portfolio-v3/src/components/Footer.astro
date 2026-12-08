@@ -1,0 +1,13 @@
+---
+import { identity } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">© {year} {identity.name}. Content © Cynthia Agwaraonye; code MIT.</p>
+    <p style="margin:0">
+      <a href="/release-qa-report/">How this site is tested</a> ·
+      <a href={identity.repo}>Source on GitHub</a>
+    </p>
+  </div>
+</footer>
