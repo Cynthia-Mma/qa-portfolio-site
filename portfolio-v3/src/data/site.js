@@ -451,9 +451,10 @@ export const approaches = [
   },
 ];
 
-// Certificate images: put the original files in public/certificates/ with
-// exactly these names. The gallery shows an image only if the file exists;
-// nothing is redrawn or recreated. Add `verify` when a verification URL exists.
+// Certificate images: the original files, unmodified, live in
+// src/assets/certificates/ (optimised thumbnails) and public/certificates/
+// (the full-size link serves this byte-identical original). Verify URLs and
+// numbers are as printed on each certificate.
 export const certifications = [
   {
     name: "Mastering Model Mechanics",
@@ -461,7 +462,8 @@ export const certifications = [
     date: "2026-11-16",
     signedBy: "Brendan Foody, CEO of Mercor",
     image: "/certificates/mercor-mastering-model-mechanics.png",
-    verify: null,
+    certNumber: "MRC-2026-37B8XUKA",
+    verify: "https://work.mercor.com/learn/verify/MRC-2026-37B8XUKA",
   },
   {
     name: "Introduction to Agents",
@@ -469,7 +471,8 @@ export const certifications = [
     date: "2026-11-06",
     signedBy: "Brendan Foody, CEO of Mercor",
     image: "/certificates/mercor-introduction-to-agents.png",
-    verify: null,
+    certNumber: "MRC-2026-XAAT3PBJ",
+    verify: "https://work.mercor.com/learn/verify/MRC-2026-XAAT3PBJ",
   },
   { name: "QA Scholar", issuer: "Garden Academy", date: null, image: null, verify: null },
 ];

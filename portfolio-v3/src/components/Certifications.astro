@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { certifications } from '../data/site.js';
 
 // Only real files in src/assets/certificates are shown. Nothing is generated.
@@ -15,8 +15,8 @@ const fmt = (d: string | null) =>
 
 const items = await Promise.all(certifications.map(async (c) => {
   const img = findImage(c.image);
-  const full = img ? await getImage({ src: img, format: 'png', width: img.width }) : null;
-  return { ...c, img, fullSrc: full?.src, dateText: fmt(c.date) };
+  // Full-size link serves the untouched original from public/.
+  return { ...c, img, fullSrc: img ? c.image : null, dateText: fmt(c.date) };
 }));
 ---
 <div>
@@ -35,7 +35,8 @@ const items = await Promise.all(certifications.map(async (c) => {
         <h3>{c.name}</h3>
         <p><strong>{c.issuer}</strong>{c.dateText && <> · Completed <time datetime={c.date}>{c.dateText}</time></>}</p>
         {c.signedBy && <p>Signed by {c.signedBy}</p>}
-        {c.verify && <p><a href={c.verify}>Verify credential<span class="visually-hidden">: {c.name}</span></a></p>}
+        {c.certNumber && <p>Certificate no. <span class="mono">{c.certNumber}</span></p>}
+        {c.verify && <p><a href={c.verify} rel="noopener">Verify on Mercor<span class="visually-hidden">: {c.name}</span></a></p>}
       </li>
     ))}
   </ul>

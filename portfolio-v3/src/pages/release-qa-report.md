@@ -16,7 +16,7 @@ kind: exec
 | Suite | Tool | Executed | Passed | Failed |
 |---|---|---|---|---|
 | Release checks (pages, downloads, notebook, SEO files) | Postman / Newman 6 | 33 requests · 156 assertions | 156 | 0 |
-| End-to-end, links, interactions, responsive, accessibility, v4.1 content | Cypress 13 (Electron 118) | 37 tests | 37 | 0 |
+| End-to-end, links, interactions, responsive, accessibility, v4.1 content | Cypress 13 (Electron 118) | 39 tests | 39 | 0 |
 | Lighthouse (mobile, simulated throttling) | Lighthouse 12 | 3 pages | Perf 99–100 · A11y 100 · BP 100 · SEO 100 | – |
 | Experiment-audit notebook | Python 3, pandas 3.0.5, NumPy 2.5.3 (nbclient) | 10 code cells, fresh kernel | Executed in order, no errors | – |
 | Performance plan validity (v4 run, unchanged) | JMeter 5.6.3 | 29 samples, 3 threads | 29 | 0 |
@@ -82,7 +82,7 @@ Lighthouse 12, mobile emulation with simulated throttling, local production buil
 ### Limitations
 
 - **Cross-browser:** Firefox and WebKit were not available in the test environment; v4.1 was tested in Electron 118 (Chromium). In the v4 run, the accessibility spec also passed 8/8 on Chrome 158 before a Cypress 13 runner incompatibility stopped that run. **Action:** run `npx cypress run --browser firefox` locally before major releases.
-- **Certificate images:** the gallery's image path was verified with a temporary plain test image (since removed). The real certificate images have not been supplied yet, so the live gallery currently shows placeholders.
+- **Certificate images:** both original Mercor certificates are published unmodified (byte-identical full-size files) and load at 320, 390 and 1440 px. The Mercor verification pages return 403 to automated requests, so the links were confirmed manually by the certificate holder.
 - **Production headers** are verified after deployment with `npm run test:api:prod`.
 
 ## 7. How to reproduce

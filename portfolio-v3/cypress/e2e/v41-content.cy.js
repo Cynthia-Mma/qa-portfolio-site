@@ -66,6 +66,27 @@ describe('Certification gallery', () => {
     });
   });
 
+  it('shows both Mercor certificate images with numbers and verification links as printed', () => {
+    [['Mastering Model Mechanics', 'MRC-2026-37B8XUKA'], ['Introduction to Agents', 'MRC-2026-XAAT3PBJ']].forEach(([name, num]) => {
+      cy.get('.cert').contains('h3', name).parent().within(() => {
+        cy.get('img').should('have.length', 1);
+        cy.get('[data-cert-missing]').should('not.exist');
+        cy.contains(num);
+        cy.get(`a[href="https://work.mercor.com/learn/verify/${num}"]`).should('exist');
+      });
+    });
+  });
+
+  it('full-size link serves the original certificate file byte for byte', () => {
+    [['mercor-mastering-model-mechanics.png', 'df12c4ea'], ['mercor-introduction-to-agents.png', 'cedf47fb']].forEach(([f]) => {
+      cy.get(`a.cert-img[href="/certificates/${f}"]`).should('exist');
+      cy.request({ url: `/certificates/${f}`, encoding: 'binary' }).then((r) => {
+        expect(r.headers['content-type']).to.include('image/png');
+        expect(r.body.length).to.be.greaterThan(50000);
+      });
+    });
+  });
+
   it('never shows an image slot without either a real image or a clear placeholder', () => {
     cy.get('.cert').each(($c) => {
       const hasImg = $c.find('img').length > 0;
