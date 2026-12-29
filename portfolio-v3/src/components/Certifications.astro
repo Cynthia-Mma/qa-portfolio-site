@@ -1,0 +1,42 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { certifications } from '../data/site.js';
+
+// Only real files in src/assets/certificates are shown. Nothing is generated.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/certificates/*.{png,jpg,jpeg,webp}', { eager: true });
+const findImage = (publicPath: string | null) => {
+  if (!publicPath) return null;
+  const base = publicPath.split('/').pop()!.replace(/\.[a-z]+$/, '');
+  const hit = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.[a-z]+$/, '') === base);
+  return hit ? hit[1].default : null;
+};
+const fmt = (d: string | null) =>
+  d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
+
+const items = await Promise.all(certifications.map(async (c) => {
+  const img = findImage(c.image);
+  const full = img ? await getImage({ src: img, format: 'png', width: img.width }) : null;
+  return { ...c, img, fullSrc: full?.src, dateText: fmt(c.date) };
+}));
+---
+<div>
+  <h3 id="certs-title" style="margin:0 0 6px;font-size:20px">Certifications & professional development</h3>
+  {items.some((c) => c.img) ? <p class="muted" style="margin:0 0 18px;font-size:15px">Select a certificate to open it at full size.</p> : <div style="height:12px"></div>}
+  <ul class="cert-grid" aria-labelledby="certs-title">
+    {items.map((c) => (
+      <li class="card cert reveal">
+        {c.img ? (
+          <a class="cert-img" href={c.fullSrc} aria-label={`${c.name} certificate, full size image`}>
+            <Image src={c.img} alt={`${c.name} certificate issued by ${c.issuer}${c.dateText ? `, completed ${c.dateText}` : ''}${c.signedBy ? `, signed by ${c.signedBy}` : ''}`} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 380px" loading="lazy" />
+          </a>
+        ) : c.image ? (
+          <div class="cert-placeholder" data-cert-missing>Certificate image to be added</div>
+        ) : null}
+        <h3>{c.name}</h3>
+        <p><strong>{c.issuer}</strong>{c.dateText && <> · Completed <time datetime={c.date}>{c.dateText}</time></>}</p>
+        {c.signedBy && <p>Signed by {c.signedBy}</p>}
+        {c.verify && <p><a href={c.verify}>Verify credential<span class="visually-hidden">: {c.name}</span></a></p>}
+      </li>
+    ))}
+  </ul>
+</div>

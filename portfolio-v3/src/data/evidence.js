@@ -66,6 +66,14 @@ export const evidence = [
     download: { href: "/evidence/files/sql-validation.sql", label: ".sql" },
   },
   {
+    slug: "experiment-audit",
+    title: "Experiment analysis audit notebook",
+    kind: "exec",
+    covers: ["ML experimentation", "Data quality"],
+    summary: "Executed pandas/NumPy notebook on synthetic data: duplicate events, SRM, cluster bootstrap and CUPED, ending in a go / no-go.",
+    download: { href: "/evidence/files/experiment-audit-sample.ipynb", label: ".ipynb" },
+  },
+  {
     slug: "ai-rubric",
     title: "AI evaluation rubric",
     kind: "template",

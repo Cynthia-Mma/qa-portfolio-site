@@ -4,7 +4,9 @@ describe('Smoke: home page', () => {
 
   it('introduces Cynthia with name, title and value proposition', () => {
     cy.get('h1').should('have.length', 1).and('contain.text', 'Cynthia Agwaraonye');
-    cy.get('.hero .title').should('contain.text', 'Senior QA Engineer');
+    cy.get('.hero .title').invoke('text').then((t) => {
+      ['Senior QA Engineer', 'AI/ML Evaluation', 'Data Quality', 'Test Automation', 'Software Quality Engineering'].forEach((h) => expect(t).to.include(h));
+    });
     cy.get('.hero .value').invoke('text').should('have.length.greaterThan', 80);
   });
 
@@ -18,6 +20,11 @@ describe('Smoke: home page', () => {
     });
   });
 
+  it('states QA experience accurately: 5+ years since April 2021, internship distinguished', () => {
+    cy.get('.glance').should('contain.text', '5+ years').and('contain.text', 'since April 2021').and('contain.text', '16-month internship');
+    cy.get('#experience').should('contain.text', '4+ years in full-time QA roles');
+  });
+
   it('links to the correct LinkedIn and GitHub profiles', () => {
     cy.get('a[href="https://www.linkedin.com/in/cynthia-agwaraonye-45b649284"]').should('exist');
     cy.get('a[href="https://github.com/Cynthia-Mma"]').should('exist');
@@ -25,7 +32,7 @@ describe('Smoke: home page', () => {
   });
 
   it('has every required section, each reachable from the nav', () => {
-    const ids = ['about', 'skills', 'projects', 'evidence', 'accessibility', 'ai-quality', 'experience', 'contact'];
+    const ids = ['about', 'engineering', 'skills', 'projects', 'ai-quality', 'evidence', 'accessibility', 'experience', 'contact'];
     ids.forEach((id) => {
       cy.get(`#${id}`).should('exist');
       cy.get(`nav[aria-label="Main"] a[href="/#${id}"]`).should('exist');

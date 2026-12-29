@@ -3,9 +3,9 @@ import SectionHead from './SectionHead.astro';
 import { findings } from '../data/site.js';
 const severities = ['All', ...new Set(findings.map((f) => f.severity))];
 ---
-<section id="defects" class="alt" aria-labelledby="defects-title">
+<section id="defects" aria-labelledby="defects-title">
   <div class="wrap">
-    <SectionHead eyebrow="04 · Selected defects" title="Bugs that would have reached production" id="defects-title">
+    <SectionHead eyebrow="05 · Selected defects" title="Bugs that would have reached production" id="defects-title">
       From the Kare engagement (Jun–Jul 2026). Each shows the defect class, impact and how it was found.
     </SectionHead>
     <div class="filters" role="group" aria-label="Filter defects by severity" data-filter-group="defects">

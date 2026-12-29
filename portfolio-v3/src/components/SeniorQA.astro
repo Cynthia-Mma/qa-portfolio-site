@@ -1,0 +1,52 @@
+---
+import SectionHead from './SectionHead.astro';
+import Diagram from './Diagram.astro';
+import { seniorPractices, approaches } from '../data/site.js';
+---
+<section id="engineering" class="alt" aria-labelledby="eng-title">
+  <div class="wrap">
+    <SectionHead eyebrow="02 · Senior QA engineering" title="How I approach complex testing problems" id="eng-title">
+      Strategy and architecture before test cases: where the risk is, which layer should catch it, and what evidence a release decision needs.
+    </SectionHead>
+
+    <h3 class="sub" style="font-size:20px;margin:0 0 16px">Problem → approach → result</h3>
+    <ul class="grid-2" style="list-style:none;margin:0 0 40px;padding:0">
+      {approaches.map((a) => (
+        <li class="card approach-card reveal">
+          <h3><a href={`/projects/${a.slug}`}>{a.project}</a></h3>
+          <dl>
+            <div><dt>Problem</dt><dd>{a.problem}</dd></div>
+            <div><dt>Approach</dt><dd>{a.approach}</dd></div>
+            <div><dt>Result</dt><dd>{a.result}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <Diagram
+      id="gate"
+      title="Release quality gate: the tiered regression pattern I built at PharmaRun"
+      caption="Tier 1 gates every PR and deployment; Tier 2 runs nightly and pre-production; Tier 3 isolates high-risk financial workflows. Module-level HTML reports feed the release review."
+      steps={[
+        ['Pull request / deploy', 'Tier 1 checks run in CI'],
+        ['Quality gate', 'Fail = no merge or deploy'],
+        ['Nightly & pre-prod', 'Tier 2 module suites'],
+        ['Financial tier', 'Tier 3 payment & transaction flows'],
+        ['Release review', 'Reports, open defects, go / no-go'],
+      ]}
+    />
+
+    <h3 class="sub" style="font-size:20px;margin:0 0 16px">Practice areas, with where I applied them</h3>
+    <ul class="grid-3" style="list-style:none;margin:0;padding:0">
+      {seniorPractices.map((p) => (
+        <li class="card practice reveal">
+          <h3>{p.name}</h3>
+          <p>{p.how}</p>
+          <p class="proof">Applied at: {p.proof.map(([label, slug], i) => (
+            <>{i > 0 && ', '}<a href={`/projects/${slug}`}>{label}</a></>
+          ))}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import { projects } from '../../data/projects.js';
 import { findings } from '../../data/site.js';
+import Diagram from '../../components/Diagram.astro';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -16,6 +17,7 @@ const sections = [
   ['objectives', 'Testing objectives', !!p.objectives],
   ['scope', 'Scope & features tested', !!p.scope],
   ['method', 'Methodology', !!p.methodology],
+  ['techniques', 'Techniques applied', !!p.methods],
   ['scenarios', 'Test scenarios & edge cases', !!p.scenarios],
   ['tools', 'Tools used', !!p.stack],
   ['defects', 'Significant defects', !!p.defectsFromFindings],
@@ -77,7 +79,19 @@ const sevTotal = p.severity ? Object.values(p.severity).reduce((a, b) => a + b, 
       {p.methodology && (
         <section class="cs-section" aria-labelledby="method" style="padding:0">
           <h2 id="method">Methodology</h2>
+          {p.diagram && <Diagram id="cs-flow" title={p.diagram.title} caption={p.diagram.caption} steps={p.diagram.steps} />}
           <ul>{p.methodology.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.methods && (
+        <section class="cs-section" aria-labelledby="techniques" style="padding:0">
+          <h2 id="techniques">Techniques applied</h2>
+          <div class="table-wrap prose" tabindex="0" role="region" aria-labelledby="techniques">
+            <table class="methods-table">
+              <thead><tr><th scope="col">Technique</th><th scope="col">What it does</th><th scope="col">Failure it protects against</th></tr></thead>
+              <tbody>{p.methods.rows.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+            </table>
+          </div>
         </section>
       )}
       {p.scenarios && (

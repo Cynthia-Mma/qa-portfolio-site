@@ -38,7 +38,7 @@
   --accent: #0369A1;
   --accent-ink: #FFFFFF;
   --accent-soft: rgba(3, 105, 161, 0.08);
-  --ok: #15803D;
+  --ok: #166534;
   --critical: #B91C1C;
   --major: #92400E;
   --minor: #4A5870;
@@ -125,7 +125,7 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
 .icon-btn:hover, .nav-toggle:hover { color: var(--ink); border-color: var(--ink-mute); }
 .nav-toggle { display: none; }
 
-@media (max-width: 1040px) {
+@media (max-width: 1260px) {
   .nav-toggle { display: inline-flex; }
   .nav-menu {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -413,3 +413,69 @@ section.cs-section { padding: 0; }
 .hero ul.links { padding: 0; margin-bottom: 0; }
 .cs-section ul.chips { padding-left: 0; }
 .cs-section ul.chips li { margin: 0; }
+
+/* =============================================================
+   v4.1: flow diagrams, levels, practices, certificates, stack
+   ============================================================= */
+.flow { container: flow / inline-size; margin: 0 0 28px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+.flow-title { margin: 0 0 16px; font-weight: 600; color: var(--ink); }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 28px; }
+.flow-steps li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px; background: var(--panel-2); border: 1px solid var(--border-strong); border-radius: 10px; font-size: 14px; }
+.flow-steps li strong { color: var(--ink); font-size: 15px; }
+.flow-steps li span:last-child { color: var(--ink-dim); }
+.flow-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 13px var(--mono); }
+.flow-steps li:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -22px; width: 16px; height: 2px; background: var(--accent);
+}
+.flow-steps li:not(:last-child)::before {
+  content: ""; position: absolute; top: calc(50% - 5px); right: -24px; border: 6px solid transparent; border-left-color: var(--accent); border-right: 0;
+}
+.flow figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-mute); }
+@container flow (max-width: 940px) {
+  .flow-steps { grid-template-columns: 1fr; gap: 22px; }
+  .flow-steps li:not(:last-child)::after { top: auto; bottom: -18px; right: auto; left: 26px; width: 2px; height: 14px; }
+  .flow-steps li:not(:last-child)::before { top: auto; bottom: -22px; right: auto; left: 21px; border: 6px solid transparent; border-top-color: var(--accent); border-bottom: 0; }
+}
+
+.level { display: inline-block; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 6px; border: 1px solid currentColor; white-space: nowrap; }
+.level.applied { color: var(--ok); }
+.level.knowledge { color: var(--ink-mute); border-style: dashed; }
+.cap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cap-list li { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.cap-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cap-list .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.cap-list strong { color: var(--ink); }
+.cap-list .detail { color: var(--ink-dim); font-size: 14px; }
+.cap-list .where { color: var(--ink-mute); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 0 0 24px; font-size: 14px; color: var(--ink-dim); }
+
+.practice h3 { font-size: 16px; margin-bottom: 6px; }
+.practice p { font-size: 14px; margin: 0 0 10px; }
+.practice .proof { font-size: 13px; margin: 0; color: var(--ink-mute); }
+.approach-card dl { margin: 0; display: grid; gap: 10px; }
+.approach-card dt { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.approach-card dd { margin: 0; color: var(--ink-dim); font-size: 15px; }
+.approach-card h3 a { color: var(--ink); }
+
+.stack-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.stack-table th, .stack-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.stack-table th { color: var(--ink); font-weight: 600; background: var(--panel-2); }
+.stack-table td { color: var(--ink-dim); }
+.stack-table .chips { gap: 4px; }
+
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.cert { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.cert-img { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+.cert-img img { width: 100%; height: auto; }
+.cert-img:focus-visible { outline-offset: 4px; }
+.cert-placeholder { aspect-ratio: 1.414; display: grid; place-items: center; text-align: center; padding: 16px; border: 1px dashed var(--border-strong); border-radius: 8px; color: var(--ink-mute); font-size: 14px; background: var(--panel-2); }
+.cert h3 { margin: 0; font-size: 17px; }
+.cert p { margin: 0; font-size: 14px; color: var(--ink-dim); }
+
+.methods-table td:first-child { color: var(--ink); font-weight: 500; }
+.hero .title .title-main { color: var(--ink); font-weight: 600; }
+.hero .title .sep { color: var(--border-strong); }
+.nav-inner { max-width: 1320px; }
+.nav-menu a.nav-link, .nav-actions .btn, .icon-btn { white-space: nowrap; }
+@media (min-width: 1261px) { .nav-menu a.nav-link { padding: 8px 8px; } }
+.flow-steps li { overflow-wrap: anywhere; }

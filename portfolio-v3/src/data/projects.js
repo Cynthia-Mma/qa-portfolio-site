@@ -15,6 +15,17 @@ export const projects = [
     summary:
       "Four-week deep validation across the patient, pharmacy, provider and admin surfaces of a healthcare marketplace, ending in a formal recommendation against production launch.",
     stack: ["Postman", "Newman", "Cypress", "SQL", "GitHub Actions", "Chrome DevTools"],
+    diagram: {
+      title: "Four-layer validation of every write endpoint",
+      caption: "Each write endpoint went through all four layers; every failed check became its own defect row.",
+      steps: [
+        ["1. Field validation", "Type, format and enum for every field"],
+        ["2. Cross-tenant & role abuse", "Wrong role, wrong owner, forged token"],
+        ["3. State-machine violations", "Illegal or skipped transitions"],
+        ["4. Injection payloads", "XSS, SQLi and SSRF inputs"],
+        ["Release decision", "Severity-ranked defects, then go / no-go"],
+      ],
+    },
     metrics: [
       ["782", "test cases executed"],
       ["199", "confirmed defects"],
@@ -92,6 +103,17 @@ export const projects = [
     summary:
       "End-to-end QA ownership for an \"Uber for pharmaceuticals\" platform: four portals, mobile apps and the APIs behind them.",
     stack: ["Cypress", "Postman", "Newman", "JMeter", "Jira", "Chrome DevTools"],
+    diagram: {
+      title: "Tiered regression as a release gate",
+      caption: "How the three regression tiers gate code from pull request to release.",
+      steps: [
+        ["Pull request / deployment", "Tier 1 Newman checks run automatically"],
+        ["Quality gate", "Tier 1 must pass to merge or deploy; HTML report per module"],
+        ["Nightly & pre-production", "Tier 2: broader module suites"],
+        ["Financial workflows", "Tier 3: payments and transactions, reported on their own"],
+        ["Release review", "Reports and open defects reviewed; release validated"],
+      ],
+    },
     metrics: [
       ["40%", "less manual regression effort"],
       ["4", "user portals"],
@@ -142,6 +164,92 @@ export const projects = [
     ],
   },
   {
+    slug: "mercor-project",
+    title: "Mercor Project: ML Evaluation and Experimentation Audits",
+    short: "Mercor Project",
+    org: "Mercor",
+    role: "Expert Task Contributor, ML Evaluation and Experimentation",
+    dates: "Sep 2026 – Present",
+    domain: "AI/ML Evaluation",
+    focus: ["ML evaluation", "Statistics", "Data quality"],
+    summary:
+      "Expert-level ML evaluation tasks in the Recursive Self-Improvement domain (ML/RL research engineering): auditing flawed evaluation notebooks, correcting the analysis and making the go / no-go call.",
+    stack: ["Python", "pandas", "NumPy", "Jupyter", "Kaggle Notebooks", "Databricks"],
+    metrics: [
+      ["60+", "expert-level tasks prepared and recorded"],
+      ["4", "bootstrap designs applied"],
+      ["Go / no-go", "decision delivered with every audit"],
+    ],
+    diagram: {
+      title: "Notebook audit workflow",
+      caption: "The sequence each notebook audit follows, from a flawed notebook to a decision.",
+      steps: [
+        ["Reproduce", "Re-run the notebook cleanly and confirm the reported numbers"],
+        ["Data quality", "Duplicates, sample balance, integrity, representativeness"],
+        ["Root cause", "Find the step that makes the conclusion unsafe"],
+        ["Correct", "Right unit, interval and design; rerun from a fresh kernel"],
+        ["Report & decide", "Written report and a go / no-go"],
+      ],
+    },
+    context:
+      "Mercor Project is a Mercor project in the Recursive Self-Improvement domain (ML/RL research engineering). Contributors prepare expert-level evaluation tasks. Mine centre on ML evaluation notebooks whose analysis contains flaws: the task is to find them, correct the work, and state whether the conclusion should be acted on.",
+    responsibilities: [
+      "Prepared and recorded 60+ expert-level ML evaluation tasks.",
+      "Created evaluation task specifications, prompts and metadata.",
+      "Audited flawed ML evaluation notebooks using Python, pandas and NumPy.",
+      "Reproduced results, performed data-quality checks and investigated root causes.",
+      "Delivered corrected notebooks with written reports and go / no-go decisions.",
+      "Revised tasks following reviewer feedback.",
+    ],
+    objectives: [
+      "Decide, with evidence, whether each notebook's conclusion is safe to act on.",
+      "Produce tasks that are precise, reproducible and reviewable by other experts.",
+      "Keep every task within strict privacy, reproducibility and clean-execution rules.",
+    ],
+    scope: [
+      "Experiment analysis (A/B)",
+      "Confidence intervals",
+      "Variance reduction",
+      "Causal designs (difference-in-differences)",
+      "Benchmark vs production traffic",
+      "Event-log data quality",
+      "LLM-as-judge calibration",
+    ],
+    methods: {
+      title: "Techniques applied, and what each one protects against",
+      rows: [
+        ["Paired, cluster, stratified & block bootstrap", "An interval that matches how the data was generated: paired units, users with many events, strata, or time-correlated blocks", "Intervals that are too narrow because observations are not independent"],
+        ["CUPED / variance reduction", "Use a pre-period covariate to remove explainable variance", "Underpowered tests and needlessly long experiments"],
+        ["Difference-in-differences + pre-trend checks", "Compare changes, not levels, and verify the groups moved together beforehand", "Attributing a pre-existing trend to the treatment"],
+        ["Sample ratio mismatch", "Test observed against expected allocation before reading metrics", "Broken assignment or logging silently biasing results"],
+        ["Intention-to-treat", "Analyse units as randomised", "Bias from post-assignment behaviour such as dropout or non-compliance"],
+        ["Benchmark-to-production reweighting + sensitivity", "Reweight benchmark results to the production mix and test how much the conclusion moves", "Benchmark wins that don't hold on real traffic"],
+        ["Duplicate-event detection", "Find repeated events from retries or joins", "Inflated metrics in one arm or segment"],
+        ["LLM-as-judge calibration", "Check automated judge scores against the intended standard", "Scaling an evaluation whose judge is biased or inconsistent"],
+      ],
+    },
+    methodology: [
+      "Reproduce first: run the notebook top to bottom in a clean environment and confirm the reported numbers before questioning them.",
+      "Check the data before the statistics: duplicates, allocation (SRM), integrity, and whether the evaluation sample represents production.",
+      "Match the method to the design: interval type, unit of analysis, ITT, variance reduction or difference-in-differences as the data requires.",
+      "Correct and re-execute, then report: a corrected notebook, a written explanation of each issue, and an explicit go / no-go.",
+    ],
+    investigation: [
+      "Root-cause work traces a wrong conclusion back to the step that introduced it, such as a duplicated event stream, an interval that ignores clustering, or an evaluation sample that does not match production. The fix is then verified by re-execution.",
+    ],
+    evidence: [
+      { label: "Task content", note: "Confidential under the project's privacy requirements; nothing from it is reproduced here." },
+      { label: "Sample notebook: experiment analysis audit", href: "/evidence/experiment-audit", note: "Executed pandas/NumPy notebook on synthetic data showing the same workflow." },
+    ],
+    outcomes: [
+      "60+ expert-level ML evaluation tasks prepared and recorded.",
+      "Each notebook audit delivered as a corrected notebook, a written report and a go / no-go decision.",
+      "Tasks revised and resubmitted following reviewer feedback.",
+    ],
+    confidentiality:
+      "Datasets, notebooks and task content are confidential. This page describes the methods and workflow only, and makes no claims about model performance or business impact.",
+  },
+  {
     slug: "api-regression-automation",
     title: "API Regression Automation: Postman, Newman and CI/CD",
     short: "API Regression Automation",
@@ -153,6 +261,17 @@ export const projects = [
     summary:
       "How I structure API regression so it runs on every deployment, prioritizes by risk and produces reports people actually read.",
     stack: ["Postman", "Newman", "GitHub Actions", "CI/CD", "HTML reporting"],
+    diagram: {
+      title: "Tiered regression as a release gate",
+      caption: "How the three regression tiers gate code from pull request to release.",
+      steps: [
+        ["Pull request / deployment", "Tier 1 Newman checks run automatically"],
+        ["Quality gate", "Tier 1 must pass to merge or deploy; HTML report per module"],
+        ["Nightly & pre-production", "Tier 2: broader module suites"],
+        ["Financial workflows", "Tier 3: payments and transactions, reported on their own"],
+        ["Release review", "Reports and open defects reviewed; release validated"],
+      ],
+    },
     metrics: [
       ["3", "risk-based tiers"],
       ["208", "requests in one milestone suite"],
@@ -331,7 +450,7 @@ export const projects = [
     org: "AI Evaluation Capstone",
     role: "Experiment design and evaluation",
     dates: "Capstone project",
-    domain: "AI Quality",
+    domain: "AI/ML Evaluation",
     focus: ["Access control", "AI evaluation"],
     summary:
       "A four-run experiment measuring how prompt and context engineering change the quality of AI-generated QA test plans for a role-based access-control problem.",

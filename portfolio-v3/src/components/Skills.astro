@@ -1,10 +1,10 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { skills } from '../data/site.js';
+import { skills, techStack } from '../data/site.js';
 ---
-<section id="skills" class="alt" aria-labelledby="skills-title">
+<section id="skills" aria-labelledby="skills-title">
   <div class="wrap">
-    <SectionHead eyebrow="02 · Technical skills" title="What I test, and what I test it with" id="skills-title">
+    <SectionHead eyebrow="03 · Technical skills" title="What I test, and what I test it with" id="skills-title">
       Ten areas, grouped by the kind of risk they cover. Tools listed are ones I have used on real projects.
     </SectionHead>
     <div class="grid-2">
@@ -15,6 +15,20 @@ import { skills } from '../data/site.js';
           <ul class="chips">{s.items.map((i) => <li class="chip">{i}</li>)}</ul>
         </article>
       ))}
+    </div>
+    <div class="card reveal" style="margin-top:28px;padding:0;overflow:hidden">
+      <h3 id="stack-title" style="margin:0;padding:20px 24px 4px">Core technical stack, by what I use it for</h3>
+      <p class="muted" style="margin:0;padding:0 24px 14px;font-size:14px">Confirmed tools only. No production data engineering is claimed.</p>
+      <div class="table-wrap" style="margin:0;border:0;border-radius:0" tabindex="0" role="region" aria-labelledby="stack-title">
+        <table class="stack-table">
+          <thead><tr><th scope="col">Use case</th><th scope="col">Tools</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            {techStack.map((t) => (
+              <tr><th scope="row" style="background:none;font-weight:500">{t.use}</th><td><ul class="chips">{t.tools.map((x) => <li class="chip">{x}</li>)}</ul></td><td>{t.where}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>

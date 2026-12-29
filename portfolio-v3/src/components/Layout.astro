@@ -14,7 +14,7 @@ interface Props {
 }
 const {
   title,
-  description = `${identity.title} with 4+ years across healthcare, fintech, edtech and marketplace products. API and automation (Cypress, Postman/Newman), security and access-control, performance (JMeter), accessibility and AI evaluation.`,
+  description = `${identity.headline.join(' | ')}. 5+ years in software QA across healthcare, fintech, edtech and marketplaces: API and automation (Cypress, Postman/Newman), payments and access control, performance (JMeter), ML evaluation and experiment analysis (Python, pandas), accessibility.`,
   type = 'website',
 } = Astro.props;
 const fullTitle = title ? `${title} | ${identity.name}` : `${identity.name}, ${identity.title}`;
@@ -30,7 +30,7 @@ const personLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
   sameAs: [identity.linkedin, identity.github],
   alumniOf: 'The Federal University of Technology Owerri',
-  knowsAbout: ['Software quality assurance', 'API testing', 'Test automation', 'Cypress', 'Postman', 'JMeter', 'Accessibility testing', 'AI model evaluation'],
+  knowsAbout: ['Software quality assurance', 'API testing', 'Test automation', 'Cypress', 'Postman', 'JMeter', 'Accessibility testing', 'AI model evaluation', 'ML experimentation', 'Data quality', 'Python'],
 };
 ---
 <!doctype html>

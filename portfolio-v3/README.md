@@ -1,4 +1,4 @@
-# Cynthia Agwaraonye: QA Engineering Portfolio (v4)
+# Cynthia Agwaraonye: QA Engineering Portfolio (v4.1)
 
 Live: https://qa-portfolio-site-six.vercel.app
 
@@ -36,6 +36,9 @@ portfolio-v3/
 - Text, skills, roles: `src/data/site.js`
 - Case studies: `src/data/projects.js`. Optional sections (scenarios, investigation…) only render when present. Leave them out rather than inventing content.
 - Updating the CV: replace `public/cv/Cynthia-Agwaraonye-QA-Engineer-CV.pdf` (keep the filename).
+- Certificates: drop the original image files into `src/assets/certificates/` named `mercor-mastering-model-mechanics.png` and `mercor-introduction-to-agents.png` (.jpg/.webp also work). They appear automatically. Add a `verify` URL in `site.js` when you have one.
+- AI/ML capability labels in `aiSections` (`site.js`): `applied` only for work done in paid roles; otherwise `knowledge`.
+- Sample notebook: `pip install nbformat nbclient ipykernel pandas numpy`, then `python3 scripts/build_experiment_notebook.py`. This re-executes the notebook and regenerates `/evidence/experiment-audit`.
 
 **Rule:** only publish facts that are in the CV or otherwise confirmed. No client data, credentials or unreleased vulnerability detail.
 

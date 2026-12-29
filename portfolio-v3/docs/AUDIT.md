@@ -8,7 +8,7 @@ Method: read the full v3 source, built it, ran axe-core (WCAG 2.x A/AA + best pr
 |---|---|---|---|
 | C-1 | **No CV download** anywhere on the site | Recruiters' primary action was impossible | CV linked in nav, hero, experience and contact; Cypress + Newman verify it's a real PDF |
 | C-2 | **Bug wall published exploit-level detail of a named client's platform** (internal metadata IP/Redis/Postgres targets, exact private routes, alg=none token, password-hash leak) with no indication fixes shipped | Responsible-disclosure and contract risk; reads badly to security-aware employers | Defect class, impact and investigation kept; hostnames, payloads and private routes removed; disclosure note added |
-| C-3 | **Accessibility failures on a site targeting accessibility roles**: 78 contrast failures (light), 14 (dark), no `main`, no skip link, heading skips, unlabelled state | Undermines the accessibility positioning directly | 14 issues fixed; 0 axe violations on 19 pages × 2 themes × 2 widths |
+| C-3 | **Accessibility failures on a site targeting accessibility roles**: 78 contrast failures (light), 14 (dark), no `main`, no skip link, heading skips, unlabelled state | Undermines the accessibility positioning directly | 14 issues fixed; 0 axe violations on all pages × 2 themes × 2 widths |
 | C-4 | **Mobile navigation removed entirely below 680 px**; timeline text ≈4 px on phones | Most recruiters first open links on a phone | Disclosure menu; semantic timeline |
 | C-5 | **Missing sections**: About, Experience, Education, Certifications, Accessibility, AI evaluation, test evidence | Half the target roles had no supporting content | All added, sourced from the CV |
 | C-6 | **Security headers lost** in the v2 → v3 migration (`vercel.json` deleted) | Regression; easy for a QA reviewer to spot | Restored and asserted by `npm run test:api:prod` |
@@ -36,3 +36,14 @@ Method: read the full v3 source, built it, ran axe-core (WCAG 2.x A/AA + best pr
 - Add case-study detail for the Inventory Management System automation project (CV mentions it; no details available).
 - Run manual screen-reader passes (listed in `/accessibility-audit`) and record the results.
 - Run Cypress on Firefox locally before major releases.
+
+## v4.1 changes (29 Dec 2026)
+
+- Positioning: *Senior QA Engineer | AI/ML Evaluation | Data Quality | Test Automation | Software Quality Engineering*.
+- Experience stated as **5+ years in software QA since April 2021**, distinguishing the 16-month internship from 4+ years in full-time QA roles (computed from CV dates).
+- New **Senior QA engineering** section: problem → approach → result for four projects, a release-gate diagram, and 12 practice areas each linked to the project where it was applied.
+- New **Mercor Project** role and case study (methods table, audit-workflow diagram, confidentiality note, no performance claims).
+- **AI/ML & data quality** section expanded into A–D subsections, with every item labelled *Applied* (with where) or *Working knowledge*, plus an explicit scope statement.
+- **Core technical stack** table grouped by use case.
+- **Certification gallery** with dates and signatory; it shows original images when they are added to `src/assets/certificates/`.
+- New executed evidence: **experiment-analysis audit notebook** (synthetic data).

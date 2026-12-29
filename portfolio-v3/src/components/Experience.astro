@@ -1,10 +1,13 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { experience, certifications, education } from '../data/site.js';
+import Certifications from './Certifications.astro';
+import { experience, education, experienceYears } from '../data/site.js';
 ---
-<section id="experience" class="alt" aria-labelledby="exp-title">
+<section id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <SectionHead eyebrow="08 · Experience & certifications" title="From fintech intern to senior contract QA" id="exp-title" />
+    <SectionHead eyebrow="09 · Experience & certifications" title="From fintech QA intern to senior QA and ML evaluation" id="exp-title">
+      {experienceYears.qa} years in software QA since {experienceYears.qaSince}: the first {experienceYears.internshipMonths} months as a QA intern, {experienceYears.fullTime} years in full-time QA roles since.
+    </SectionHead>
     <div class="exp-grid">
       <ol class="timeline" aria-label="Professional experience, most recent first">
         {experience.map((e) => (
@@ -19,12 +22,6 @@ import { experience, certifications, education } from '../data/site.js';
       </ol>
       <div>
         <div class="card reveal" style="margin-bottom:20px">
-          <h3>Certifications & professional development</h3>
-          <ul class="plain-list">
-            {certifications.map((c) => <li><strong>{c.name}</strong>, {c.issuer}</li>)}
-          </ul>
-        </div>
-        <div class="card reveal" style="margin-bottom:20px">
           <h3>Education</h3>
           <ul class="plain-list">
             {education.map((e) => <li><strong>{e.degree}</strong><br />{e.school}</li>)}
@@ -37,5 +34,6 @@ import { experience, certifications, education } from '../data/site.js';
         </div>
       </div>
     </div>
+    <div style="margin-top:48px"><Certifications /></div>
   </div>
 </section>

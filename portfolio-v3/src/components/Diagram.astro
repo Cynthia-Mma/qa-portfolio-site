@@ -1,0 +1,20 @@
+---
+// Accessible flow diagram: a real ordered list (read in order by screen
+// readers), drawn as connected steps. Horizontal on wide screens, vertical on
+// narrow ones. No text is baked into images.
+interface Props { title: string; caption?: string; steps: [string, string][]; id?: string }
+const { title, caption, steps, id } = Astro.props;
+---
+<figure class="flow" aria-labelledby={id ? `${id}-t` : undefined}>
+  <p class="flow-title" id={id ? `${id}-t` : undefined}>{title}</p>
+  <ol class="flow-steps" style={`--n:${steps.length}`}>
+    {steps.map(([t, d], i) => (
+      <li>
+        <span class="flow-n" aria-hidden="true">{i + 1}</span>
+        <strong>{t}</strong>
+        <span>{d}</span>
+      </li>
+    ))}
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,29 +1,68 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { aiCapabilities, aiExperience } from '../data/site.js';
+import Diagram from './Diagram.astro';
+import { aiSections, aiExperience, aiBoundaries } from '../data/site.js';
 ---
-<section id="ai-quality" aria-labelledby="ai-title">
+<section id="ai-quality" class="alt" aria-labelledby="ai-title">
   <div class="wrap">
-    <SectionHead eyebrow="07 · AI quality engineering" title="Evaluating models with the same rigour as software" id="ai-title">
-      AI output is another system under test: it needs explicit criteria, consistent scoring, classified failures and evidence. My QA background is the method; rubric-based grading at HNG and evaluation work at Mercor and Outlier is the practice.
+    <SectionHead eyebrow="06 · AI/ML evaluation & data quality" title="Evaluating models and experiments with the rigour of software QA" id="ai-title">
+      An evaluation pipeline, a benchmark or an A/B analysis is another system under test. It needs explicit criteria, clean data, the right statistics and a decision someone can audit.
     </SectionHead>
-    <div class="grid-4" style="margin-bottom:32px">
-      {aiCapabilities.map(([t, d]) => (
-        <div class="card reveal"><h3 style="font-size:16px">{t}</h3><p style="font-size:14px;margin:0">{d}</p></div>
-      ))}
-    </div>
-    <div class="grid-2">
+
+    <div class="grid-3" style="margin-bottom:32px">
       {aiExperience.map((x) => (
         <article class="card reveal">
-          <h3>{x.role}, {x.org}</h3>
+          <h3>{x.href ? <a href={x.href}>{x.org}</a> : x.org}</h3>
+          <p style="margin:0 0 4px;font-weight:600;color:var(--ink);font-size:15px">{x.role}</p>
           <p class="muted" style="margin:0 0 8px;font-size:14px">{x.context}</p>
-          <ul style="margin:0;padding-left:18px;color:var(--ink-dim);font-size:15px">{x.points.map((p) => <li>{p}</li>)}</ul>
+          <ul style="margin:0;padding-left:18px;color:var(--ink-dim);font-size:14px">{x.points.map((p) => <li>{p}</li>)}</ul>
         </article>
       ))}
     </div>
-    <p class="btn-row" style="margin-top:24px">
-      <a class="btn btn-secondary" href="/projects/tutor-portal-ai-capstone">Case study: prompt & context engineering capstone</a>
-      <a class="btn btn-secondary" href="/evidence/ai-rubric">Evaluation rubric template</a>
+
+    <Diagram
+      id="audit"
+      title="How I audit an ML evaluation or experiment analysis"
+      caption="The workflow used on Mercor Project notebook audits, and in the public sample notebook."
+      steps={[
+        ['Reproduce', 'Clean run; confirm reported numbers'],
+        ['Data quality', 'Duplicates, SRM, integrity, representativeness'],
+        ['Root cause', 'The step that makes the conclusion unsafe'],
+        ['Correct', 'Right unit, interval and design'],
+        ['Decide', 'Written report and go / no-go'],
+      ]}
+    />
+
+    <p class="legend" aria-label="Legend">
+      <span><span class="level applied">Applied</span> done in paid work, with where</span>
+      <span><span class="level knowledge">Working knowledge</span> understood, not yet applied in paid work</span>
+    </p>
+
+    <div class="grid-2">
+      {aiSections.map((sec) => (
+        <article class="card reveal" aria-labelledby={`ai-${sec.id}`}>
+          <h3 id={`ai-${sec.id}`} style="font-size:18px">{sec.label}</h3>
+          <p style="font-size:15px">{sec.intro}</p>
+          <ul class="cap-list">
+            {sec.items.map((it) => (
+              <li>
+                <span class="row"><strong>{it.name}</strong><span class={`level ${it.level}`}>{it.level === 'applied' ? 'Applied' : 'Working knowledge'}</span></span>
+                <span class="detail">{it.detail}</span>
+                <span class="where">{it.level === 'applied' ? 'Where: ' : 'Evidence: '}{it.where}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="note" style="margin-top:24px"><strong>Scope, stated plainly:</strong> {aiBoundaries}</p>
+
+    <p class="btn-row" style="margin-top:20px">
+      <a class="btn btn-primary" href="/projects/mercor-project">Case study: Mercor Project</a>
+      <a class="btn btn-secondary" href="/evidence/experiment-audit">Sample notebook: experiment audit</a>
+      <a class="btn btn-secondary" href="/projects/tutor-portal-ai-capstone">Prompt & context engineering capstone</a>
+      <a class="btn btn-secondary" href="/evidence/ai-rubric">Evaluation rubric</a>
     </p>
   </div>
 </section>

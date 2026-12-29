@@ -4,9 +4,9 @@ import { identity, glance } from '../data/site.js';
 <section class="hero" aria-labelledby="hero-title" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">{identity.rail}</p>
+      <p class="eyebrow">Software quality engineering portfolio</p>
       <h1 id="hero-title">{identity.name}</h1>
-      <p class="title">{identity.title}</p>
+      <p class="title">{identity.headline.map((h, i) => <>{i > 0 && <span class="sep" aria-hidden="true"> | </span>}{i > 0 && <span class="visually-hidden">, </span>}<span class={i === 0 ? "title-main" : undefined}>{h}</span></>)}</p>
       <p class="value">{identity.valueProp}</p>
       <h2 class="visually-hidden">Core specializations</h2>
       <ul class="chips specs">
