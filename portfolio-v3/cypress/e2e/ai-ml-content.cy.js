@@ -1,9 +1,10 @@
-// v4.1: Mercor Project, AI/ML & data quality section, certificate gallery.
+// Mercor Project case study, AI/ML & data quality section, certificate gallery.
 describe('Mercor Project case study', () => {
   beforeEach(() => cy.visit('/projects/mercor-project'));
 
   it('shows the verified role, dates and scope', () => {
     cy.get('h1').should('contain.text', 'Mercor Project');
+    cy.get('.facts').should('contain.text', 'Mercor');
     cy.get('.facts').should('contain.text', 'Expert Task Contributor, ML Evaluation and Experimentation').and('contain.text', 'Sep 2026 – Present');
     cy.get('.metric-row').should('contain.text', '60+');
     ['Python', 'pandas', 'NumPy', 'Jupyter', 'Kaggle Notebooks', 'Databricks'].forEach((t) => cy.get('#tools').parent().should('contain.text', t));

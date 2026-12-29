@@ -192,7 +192,7 @@ export const projects = [
       ],
     },
     context:
-      "Mercor Project is a Mercor project in the Recursive Self-Improvement domain (ML/RL research engineering). Contributors prepare expert-level evaluation tasks. Mine centre on ML evaluation notebooks whose analysis contains flaws: the task is to find them, correct the work, and state whether the conclusion should be acted on.",
+      "This Mercor project is in the Recursive Self-Improvement domain (ML/RL research engineering). Contributors prepare expert-level evaluation tasks. Mine centre on ML evaluation notebooks whose analysis contains flaws: the task is to find them, correct the work, and state whether the conclusion should be acted on.",
     responsibilities: [
       "Prepared and recorded 60+ expert-level ML evaluation tasks.",
       "Created evaluation task specifications, prompts and metadata.",

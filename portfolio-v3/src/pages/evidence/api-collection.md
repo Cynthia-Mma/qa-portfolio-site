@@ -5,7 +5,7 @@ description: A real Postman collection that tests this website, run by Newman as
 kind: exec
 downloads:
   - href: /evidence/files/portfolio-smoke.postman_collection.json
-    label: Postman collection (v2.1)
+    label: Postman collection
 ---
 
 > **What this is:** a working example of the pattern I use on products (tiered collections, assertions beyond status codes, Newman in CI as a gate, reports as artefacts), applied to the one system I can publish: this site. Results for this version are in the [release QA report](/release-qa-report).

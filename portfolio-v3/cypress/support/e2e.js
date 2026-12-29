@@ -2,15 +2,17 @@ import 'cypress-axe';
 
 // Fail any test whose page logs a console error. A portfolio for a QA
 // engineer should not ship with a noisy console.
+// Tests that only use cy.request() load no page, so there is nothing to check.
+let consoleErrors = [];
+beforeEach(() => { consoleErrors = []; });
 Cypress.on('window:before:load', (win) => {
-  cy.stub(win.console, 'error').as('consoleError');
+  const original = win.console.error.bind(win.console);
+  win.console.error = (...args) => { consoleErrors.push(args.join(' ')); original(...args); };
 });
 afterEach(() => {
-  cy.get('@consoleError', { log: false }).then((stub) => {
-    if (stub && stub.callCount) {
-      throw new Error(`console.error called ${stub.callCount}x: ${stub.args.map((a) => a.join(' ')).join(' | ')}`);
-    }
-  });
+  if (consoleErrors.length) {
+    throw new Error(`console.error called ${consoleErrors.length}x: ${consoleErrors.join(' | ')}`);
+  }
 });
 
 // All page paths, read from the generated sitemap so new pages are tested

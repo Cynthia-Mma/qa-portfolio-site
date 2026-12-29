@@ -1,16 +1,16 @@
 ---
 layout: ../components/DocLayout.astro
 title: Accessibility audit (WCAG 2.2 AA)
-description: A demonstration audit of this portfolio's previous version (v3), with severity, recommended fixes and retest results for the redesigned version (v4).
+description: A demonstration audit of this portfolio's previous version, with severity, recommended fixes and retest results for the current site.
 kind: demo
 section: Accessibility
 ---
 
-> **What this is:** a clearly labelled **demonstration audit**. The subject is a real site I can publish: the previous version (v3) of this portfolio. Automated and scripted checks were actually executed; the screen-reader pass is listed as manual steps to perform, not presented as done. Anyone can re-run the automated part with `npm run test:a11y`.
+> **What this is:** a clearly labelled **demonstration audit**. The subject is a real site I can publish: the previous version of this portfolio. Automated and scripted checks were actually executed; the screen-reader pass is listed as manual steps to perform, not presented as done. Anyone can re-run the automated part with `npm run test:a11y`.
 
 ## 1. Objective
 
-Determine whether the portfolio meets **WCAG 2.2 Level AA**, find barriers for keyboard, screen-reader, low-vision and mobile users, and verify the fixes in v4.
+Determine whether the portfolio meets **WCAG 2.2 Level AA**, find barriers for keyboard, screen-reader, low-vision and mobile users, and verify the fixes in the current site.
 
 ## 2. Test environment
 
@@ -18,7 +18,7 @@ Determine whether the portfolio meets **WCAG 2.2 Level AA**, find barriers for k
 
 | Item | Value |
 |---|---|
-| Subject | v3 production build (`astro build` of commit `8efaddf`); retest on v4 |
+| Subject | Production build of the previous version; retest on the current site |
 | Browser | Chromium (Playwright / Cypress 13 runner), Linux |
 | Viewports | 1280 × 800 desktop; 375 × 812 mobile; 320 px reflow check |
 | Themes | Dark and light (the site ships both) |
@@ -29,17 +29,17 @@ Determine whether the portfolio meets **WCAG 2.2 Level AA**, find barriers for k
 
 ## 3. Criteria and method
 
-- **Standard:** WCAG 2.2 A + AA (axe tags `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`, plus `best-practice` for v3 diagnosis).
+- **Standard:** WCAG 2.2 A + AA (axe tags `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`, plus `best-practice` for diagnosis).
 - **Automated:** axe-core 4.x on every page × 2 themes × 2 viewports.
 - **Scripted keyboard checks:** tab order of the first stops, focus visibility, skip link, accessible names versus visible labels.
 - **Code review:** semantics, ARIA state, how filtered content is hidden, motion.
 - **Manual screen reader (pending):** see section 6.
 
-## 4. Issues found in v3
+## 4. Issues found in the previous version
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Issues">
 
-| ID | Issue | WCAG | Severity | Evidence | Fix in v4 | Retest |
+| ID | Issue | WCAG | Severity | Evidence | Fix | Retest |
 |---|---|---|---|---|---|---|
 | A-01 | Light theme: 78 text nodes below 4.5:1 (nav links, KPI labels, theme toggle, metadata) | 1.4.3 Contrast (AA) | Serious | axe `color-contrast`, 78 nodes @1280, 73 @375 | New light palette; muted text #4A5870 on #F7F9FC | Pass |
 | A-02 | Dark theme: 14 metric labels below 4.5:1 on panels | 1.4.3 | Serious | axe `color-contrast`, 14 nodes | Muted text raised to #A3B1C6 | Pass |
@@ -58,11 +58,11 @@ Determine whether the portfolio meets **WCAG 2.2 Level AA**, find barriers for k
 
 </div>
 
-**Totals (v3):** 14 issues: 4 Serious, 1 Major (usability), 7 Moderate, 2 Minor.
+**Totals (previous version):** 14 issues: 4 Serious, 1 Major (usability), 7 Moderate, 2 Minor.
 
-## 5. Retest results (v4)
+## 5. Retest results (current site)
 
-Executed with the Cypress suite (`cypress/e2e/accessibility.cy.js`) against the v4 production build:
+Executed with the Cypress suite (`cypress/e2e/accessibility.cy.js`) against the current production build:
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Retest results">
 
@@ -93,4 +93,4 @@ Automated tools find only a subset of WCAG failures. These steps need a person a
 ## 7. Recommendations kept for future work
 
 - Add `prefers-contrast: more` refinements.
-- Re-run this audit, including the manual steps, on every major redesign.
+- Re-run this audit, including the manual steps, after every major change.

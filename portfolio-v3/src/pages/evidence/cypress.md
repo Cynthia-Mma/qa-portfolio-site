@@ -5,7 +5,7 @@ description: End-to-end, link, responsive and accessibility tests for this portf
 kind: exec
 ---
 
-> **What this is:** the real Cypress suite that gates this site in CI ([source on GitHub](https://github.com/Cynthia-Mma/qa-portfolio-site/tree/main/portfolio-v3/cypress)). Results for this version are in the [release QA report](/release-qa-report).
+> **What this is:** the real Cypress suite that gates this site in CI ([source on GitHub](https://github.com/Cynthia-Mma/qa-portfolio-site)). Results for this version are in the [release QA report](/release-qa-report).
 
 ## Suite layout
 

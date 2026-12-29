@@ -415,7 +415,7 @@ section.cs-section { padding: 0; }
 .cs-section ul.chips li { margin: 0; }
 
 /* =============================================================
-   v4.1: flow diagrams, levels, practices, certificates, stack
+   Flow diagrams, levels, practices, certificates, stack
    ============================================================= */
 .flow { container: flow / inline-size; margin: 0 0 28px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
 .flow-title { margin: 0 0 16px; font-weight: 600; color: var(--ink); }

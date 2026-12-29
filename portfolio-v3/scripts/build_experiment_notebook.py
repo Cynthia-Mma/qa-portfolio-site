@@ -18,7 +18,7 @@ cells = [
 
 **Synthetic data, generated below with a fixed seed.** This notebook is a portfolio sample of how I audit an A/B-test analysis. It is *not* derived from any client data or Mercor task.
 
-**Scenario.** A checkout redesign was tested on users. The original analysis reported a significant lift in revenue per session. The audit asks: *can we trust that conclusion?*
+**Scenario.** A new checkout flow was tested on users. The original analysis reported a significant lift in revenue per session. The audit asks: *can we trust that conclusion?*
 
 **Audit steps**
 1. Reproduce the original result

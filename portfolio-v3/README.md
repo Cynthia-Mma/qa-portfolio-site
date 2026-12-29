@@ -1,4 +1,4 @@
-# Cynthia Agwaraonye: QA Engineering Portfolio (v4.1)
+# Cynthia Agwaraonye — Professional Portfolio
 
 Live: https://qa-portfolio-site-six.vercel.app
 

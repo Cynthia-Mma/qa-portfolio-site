@@ -37,7 +37,7 @@ Method: read the full v3 source, built it, ran axe-core (WCAG 2.x A/AA + best pr
 - Run manual screen-reader passes (listed in `/accessibility-audit`) and record the results.
 - Run Cypress on Firefox locally before major releases.
 
-## v4.1 changes (29 Dec 2026)
+## Positioning and content expansion (29 Dec 2026)
 
 - Positioning: *Senior QA Engineer | AI/ML Evaluation | Data Quality | Test Automation | Software Quality Engineering*.
 - Experience stated as **5+ years in software QA since April 2021**, distinguishing the 16-month internship from 4+ years in full-time QA roles (computed from CV dates).

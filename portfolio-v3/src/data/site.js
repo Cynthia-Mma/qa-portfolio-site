@@ -216,7 +216,7 @@ export const experience = [
   {
     role: "Expert Task Contributor, ML Evaluation and Experimentation",
     org: "Mercor",
-    context: "Recursive Self-Improvement (ML/RL research engineering) · Remote",
+    context: "Mercor Project · Recursive Self-Improvement (ML/RL research engineering) · Remote",
     dates: "Sep 2026 – Present",
     points: [
       "Prepared and recorded 60+ expert-level ML evaluation tasks.",
@@ -308,7 +308,7 @@ export const aiExperience = [
   {
     role: "Expert Task Contributor, ML Evaluation and Experimentation",
     org: "Mercor",
-    context: "Sep 2026 – Present · ML/RL research engineering",
+    context: "Mercor Project · Sep 2026 – Present · ML/RL research engineering",
     points: [
       "60+ expert-level ML evaluation tasks: specifications, prompts and metadata, revised after reviewer feedback.",
       "Notebook audits ending in corrected analysis, a written report and a go / no-go decision.",

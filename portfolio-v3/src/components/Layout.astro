@@ -17,7 +17,8 @@ const {
   description = `${identity.headline.join(' | ')}. 5+ years in software QA across healthcare, fintech, edtech and marketplaces: API and automation (Cypress, Postman/Newman), payments and access control, performance (JMeter), ML evaluation and experiment analysis (Python, pandas), accessibility.`,
   type = 'website',
 } = Astro.props;
-const fullTitle = title ? `${title} | ${identity.name}` : `${identity.name}, ${identity.title}`;
+const brand = `${identity.name} — Professional Portfolio`;
+const fullTitle = title ? `${title} | ${brand}` : brand;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const personLd = {
@@ -45,7 +46,7 @@ const personLd = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="author" content={identity.name} />
   <meta property="og:type" content={type} />
-  <meta property="og:site_name" content={identity.name} />
+  <meta property="og:site_name" content={brand} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
