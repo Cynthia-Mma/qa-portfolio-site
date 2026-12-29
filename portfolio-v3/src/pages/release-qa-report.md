@@ -16,7 +16,7 @@ kind: exec
 | Suite | Tool | Executed | Passed | Failed |
 |---|---|---|---|---|
 | Release checks (pages, downloads, notebook, SEO files) | Postman / Newman 6 | 33 requests · 156 assertions | 156 | 0 |
-| End-to-end, links, interactions, responsive, accessibility, AI/ML content, branding | Cypress 13 (Electron 118) | 42 tests | 42 | 0 |
+| End-to-end, links, interactions, responsive, accessibility, AI/ML content, branding | Cypress 13 (Electron 118) | 43 tests | 43 | 0 |
 | Lighthouse (mobile, simulated throttling) | Lighthouse 12 | 3 pages | Perf 99–100 · A11y 100 · BP 100 · SEO 100 | – |
 | Experiment-audit notebook | Python 3, pandas 3.0.5, NumPy 2.5.3 (nbclient) | 10 code cells, fresh kernel | Executed in order, no errors | – |
 | Performance plan validity (previous run, unchanged) | JMeter 5.6.3 | 29 samples, 3 threads | 29 | 0 |

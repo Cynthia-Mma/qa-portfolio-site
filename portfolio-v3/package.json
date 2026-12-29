@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:api": "newman run public/evidence/files/portfolio-smoke.postman_collection.json --env-var baseUrl=${BASE_URL:-http://localhost:4321}",
-    "test:api:prod": "newman run public/evidence/files/portfolio-smoke.postman_collection.json --env-var baseUrl=https://qa-portfolio-site-six.vercel.app --env-var checkHeaders=true",
+    "test:api:prod": "newman run public/evidence/files/portfolio-smoke.postman_collection.json --env-var baseUrl=https://cynthia-agwaraonye.vercel.app --env-var checkHeaders=true",
     "test:e2e": "cypress run",
     "test:a11y": "cypress run --spec cypress/e2e/accessibility.cy.js",
     "test": "npm run test:api && npm run test:e2e",

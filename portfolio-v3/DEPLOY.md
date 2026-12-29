@@ -1,6 +1,6 @@
 # Deploying
 
-The Vercel project for `qa-portfolio-site-six.vercel.app` builds from this repository with **Root Directory = `portfolio-v3`** (that is how v3 is deployed today). Vercel detects Astro automatically. `vercel.json` sets security headers, clean URLs and an install command that skips the Cypress binary (not needed to build the site).
+The Vercel project for `cynthia-agwaraonye.vercel.app` (the old `qa-portfolio-site-six.vercel.app` address redirects to it) builds from this repository with **Root Directory = `portfolio-v3`** (that is how v3 is deployed today). Vercel detects Astro automatically. `vercel.json` sets security headers, clean URLs and an install command that skips the Cypress binary (not needed to build the site).
 
 ## Normal release
 

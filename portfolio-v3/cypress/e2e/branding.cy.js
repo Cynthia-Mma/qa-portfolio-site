@@ -30,6 +30,23 @@ describe('Branding', () => {
     });
   });
 
+  it('canonical, social URL, robots and sitemap use the cynthia-agwaraonye.vercel.app domain', () => {
+    const site = 'https://cynthia-agwaraonye.vercel.app';
+    cy.request('/').its('body').then((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      expect(doc.querySelector('link[rel="canonical"]').getAttribute('href')).to.eq(`${site}/`);
+      expect(doc.querySelector('meta[property="og:url"]').getAttribute('content')).to.eq(`${site}/`);
+      expect(doc.querySelector('meta[property="og:image"]').getAttribute('content')).to.eq(`${site}/og.png`);
+      expect(JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent).url).to.eq(`${site}/`);
+    });
+    cy.request('/robots.txt').its('body').should('include', `Sitemap: ${site}/sitemap-index.xml`);
+    cy.request('/sitemap-0.xml').its('body').then((xml) => {
+      const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+      expect(locs.length).to.be.greaterThan(15);
+      locs.forEach((u) => expect(u.startsWith(`${site}/`), u).to.eq(true));
+    });
+  });
+
   it('sitemap lists the Mercor Project URL and no version labels', () => {
     cy.request('/sitemap-0.xml').its('body').then((xml) => {
       expect(xml).to.match(/\/projects\/mercor-project\/?<\/loc>/);

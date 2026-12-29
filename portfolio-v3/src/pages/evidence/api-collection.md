@@ -53,7 +53,7 @@ pm.test('every case study is linked from home', () => {
 ```bash
 # against production, including header checks
 npx newman run portfolio-smoke.postman_collection.json \
-  --env-var baseUrl=https://qa-portfolio-site-six.vercel.app \
+  --env-var baseUrl=https://cynthia-agwaraonye.vercel.app \
   --env-var checkHeaders=true
 ```
 

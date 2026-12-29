@@ -50,7 +50,7 @@ The `.jmx` contains the **Load** scenario; threads, ramp-up and duration are pro
 
 ```bash
 jmeter -n -t portfolio-load-test.jmx \
-  -Jhost=qa-portfolio-site-six.vercel.app -Jthreads=20 -Jrampup=60 -Jduration=300 \
+  -Jhost=cynthia-agwaraonye.vercel.app -Jthreads=20 -Jrampup=60 -Jduration=300 \
   -l results.jtl -e -o report/
 ```
 

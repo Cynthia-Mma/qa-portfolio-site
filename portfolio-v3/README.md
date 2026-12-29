@@ -1,6 +1,6 @@
 # Cynthia Agwaraonye — Professional Portfolio
 
-Live: https://qa-portfolio-site-six.vercel.app
+Live: https://cynthia-agwaraonye.vercel.app
 
 Astro static site. Content lives in data files; every page is tested in CI with Cypress and Newman.
 
